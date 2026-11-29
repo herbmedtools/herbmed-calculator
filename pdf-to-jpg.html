@@ -104,10 +104,6 @@ background:#94a3b8;
 cursor:not-allowed;
 }
 
-.secondary{
-background:#64748b;
-}
-
 #downloadAll{
 background:#18764f;
 display:none;
@@ -165,10 +161,6 @@ display:block;
 .image-card p{
 font-weight:bold;
 color:#134e4a;
-}
-
-.image-card button{
-margin-top:8px;
 }
 
 .info-section{
@@ -341,6 +333,28 @@ let busy=false;
 pdfjsLib.GlobalWorkerOptions.workerSrc=
 "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 
+function clearImages(){
+
+imageData.forEach(function(item){
+URL.revokeObjectURL(item.url);
+});
+
+imageData=[];
+zipBlob=null;
+
+}
+
+function formatSize(bytes){
+
+if(bytes<1024)return bytes+" B";
+
+if(bytes<1048576)
+return(bytes/1024).toFixed(2)+" KB";
+
+return(bytes/1048576).toFixed(2)+" MB";
+
+}
+
 fileInput.addEventListener("change",function(){
 
 currentFile=this.files[0]||null;
@@ -348,8 +362,11 @@ currentFile=this.files[0]||null;
 error.textContent="";
 results.innerHTML="";
 downloadAll.style.display="none";
-imageData=[];
-zipBlob=null;
+progressBox.style.display="none";
+
+clearImages();
+
+bar.style.width="0%";
 
 if(currentFile){
 
@@ -384,17 +401,6 @@ convertBtn.disabled=true;
 
 });
 
-function formatSize(bytes){
-
-if(bytes<1024)return bytes+" B";
-
-if(bytes<1048576)
-return(bytes/1024).toFixed(2)+" KB";
-
-return(bytes/1048576).toFixed(2)+" MB";
-
-}
-
 convertBtn.addEventListener("click",async function(){
 
 if(!currentFile||busy)return;
@@ -413,11 +419,12 @@ convertBtn.disabled=true;
 downloadAll.style.display="none";
 results.innerHTML="";
 error.textContent="";
-imageData=[];
-zipBlob=null;
+clearImages();
 
 progressBox.style.display="block";
 bar.style.width="0%";
+
+let pdf=null;
 
 try{
 
@@ -425,7 +432,7 @@ status.textContent="Loading PDF...";
 
 const buffer=await currentFile.arrayBuffer();
 
-const pdf=await pdfjsLib.getDocument({
+pdf=await pdfjsLib.getDocument({
 data:new Uint8Array(buffer)
 }).promise;
 
@@ -486,22 +493,29 @@ const card=document.createElement("div");
 card.className="image-card";
 
 const heading=document.createElement("p");
+
 heading.textContent=
 "Page "+pageNumber+" - "+formatSize(blob.size);
 
 const image=document.createElement("img");
+
 image.src=imageUrl;
 image.alt="Converted PDF page "+pageNumber;
 
 const button=document.createElement("button");
+
 button.textContent="Download Page "+pageNumber;
 
 button.addEventListener("click",function(){
 
 const link=document.createElement("a");
+
 link.href=imageUrl;
 link.download="page-"+pageNumber+".jpg";
+
+document.body.appendChild(link);
 link.click();
+link.remove();
 
 });
 
@@ -531,17 +545,21 @@ zip.file(item.name,item.blob);
 
 });
 
-zipBlob=await zip.generateAsync({
+/* FIXED ZIP GENERATION FUNCTION */
+
+zipBlob=await zip.generateAsync(
+{
 type:"blob"
-},{
-onUpdate:function(meta){
+},
+function(meta){
 
 status.textContent=
 "Creating ZIP: "+Math.round(meta.percent)+"%";
 
 }
+);
 
-});
+/* ZIP GENERATION COMPLETED */
 
 bar.style.width="100%";
 
@@ -557,10 +575,16 @@ error.textContent=
 
 status.textContent="Conversion could not be completed.";
 
+console.error(err);
+
 }finally{
 
+if(pdf){
+pdf.destroy();
+}
+
 busy=false;
-convertBtn.disabled=false;
+convertBtn.disabled=!currentFile;
 
 }
 
@@ -573,14 +597,18 @@ if(!zipBlob)return;
 const url=URL.createObjectURL(zipBlob);
 
 const link=document.createElement("a");
+
 link.href=url;
 link.download="herbmed-pdf-images.zip";
+
 document.body.appendChild(link);
 link.click();
 link.remove();
 
 setTimeout(function(){
+
 URL.revokeObjectURL(url);
+
 },10000);
 
 });
