@@ -89,5 +89,7 @@
   <loc>https://herbmedtools.github.io/herbmed-calculator/background-remover.html</loc>
   <priority>0.8</priority>
 </url>
-
+<url>
+  <loc>https://herbmedtools.github.io/herbmed-calculator/pdf-compressor.html</loc>
+</url>
 </urlset>
