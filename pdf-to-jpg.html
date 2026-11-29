@@ -1,0 +1,591 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PDF to JPG Converter Online Free | HerbMed Tools</title>
+
+<meta name="description" content="Convert PDF pages into JPG images online for free. Preview, choose image quality and download individual pages or all images in a ZIP file.">
+
+<meta name="robots" content="index, follow">
+
+<link rel="canonical" href="https://herbmedtools.github.io/herbmed-calculator/pdf-to-jpg.html">
+
+<!-- Google Tag Manager -->
+<script>
+(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
+j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-WVX45KVJ');
+</script>
+<!-- End Google Tag Manager -->
+
+<style>
+*{box-sizing:border-box}
+
+body{
+margin:0;
+padding:18px;
+background:#eef5f0;
+font-family:Arial,sans-serif;
+color:#334155;
+}
+
+.container{
+max-width:600px;
+margin:auto;
+background:white;
+padding:24px;
+border-radius:16px;
+box-shadow:0 5px 20px rgba(0,0,0,.06);
+}
+
+h1{
+text-align:center;
+color:#18764f;
+font-size:28px;
+}
+
+.subtitle{
+text-align:center;
+color:#64748b;
+line-height:1.7;
+}
+
+.upload{
+border:2px dashed #0f766e;
+border-radius:14px;
+padding:25px 15px;
+text-align:center;
+margin:22px 0;
+background:#f8fcf9;
+}
+
+.upload-icon{font-size:44px}
+
+input[type=file]{
+width:100%;
+margin-top:15px;
+}
+
+.section-title{
+color:#0f766e;
+margin-top:25px;
+}
+
+select{
+width:100%;
+padding:13px;
+border:1px solid #cbd5e1;
+border-radius:9px;
+font-size:15px;
+background:white;
+}
+
+button{
+width:100%;
+padding:14px;
+border:0;
+border-radius:10px;
+background:#0f766e;
+color:white;
+font-size:16px;
+font-weight:bold;
+margin-top:14px;
+cursor:pointer;
+}
+
+button:disabled{
+background:#94a3b8;
+cursor:not-allowed;
+}
+
+.secondary{
+background:#64748b;
+}
+
+#downloadAll{
+background:#18764f;
+display:none;
+}
+
+#progressBox{
+display:none;
+margin-top:20px;
+}
+
+.track{
+height:12px;
+background:#e2e8f0;
+border-radius:20px;
+overflow:hidden;
+}
+
+#bar{
+height:100%;
+width:0;
+background:#0f766e;
+transition:width .2s;
+}
+
+#status{
+margin-top:12px;
+line-height:1.6;
+}
+
+#error{
+color:#dc2626;
+margin-top:12px;
+line-height:1.6;
+}
+
+#results{
+margin-top:25px;
+}
+
+.image-card{
+border:1px solid #e2e8f0;
+border-radius:12px;
+padding:12px;
+margin:15px 0;
+text-align:center;
+}
+
+.image-card img{
+width:100%;
+height:auto;
+border-radius:8px;
+display:block;
+}
+
+.image-card p{
+font-weight:bold;
+color:#134e4a;
+}
+
+.image-card button{
+margin-top:8px;
+}
+
+.info-section{
+margin-top:28px;
+line-height:1.8;
+}
+
+.info-section h2{
+color:#0f766e;
+font-size:20px;
+}
+
+.info-section h3{
+color:#134e4a;
+font-size:17px;
+}
+
+.footer{
+text-align:center;
+margin-top:25px;
+color:#64748b;
+}
+
+a{color:#0f766e}
+
+</style>
+</head>
+
+<body>
+
+<!-- Google Tag Manager noscript -->
+<noscript>
+<iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WVX45KVJ"
+height="0" width="0"
+style="display:none;visibility:hidden"></iframe>
+</noscript>
+<!-- End Google Tag Manager noscript -->
+
+<div class="container">
+
+<h1>PDF to JPG Converter</h1>
+
+<p class="subtitle">
+Convert PDF pages into JPG images online for free.
+</p>
+
+<div class="upload">
+
+<div class="upload-icon">📄</div>
+
+<h3>Select Your PDF File</h3>
+
+<p>Choose a PDF document from your device.</p>
+
+<input
+type="file"
+id="pdfFile"
+accept=".pdf,application/pdf"
+>
+
+</div>
+
+<h3 class="section-title">Choose Image Quality</h3>
+
+<select id="quality">
+<option value="0.65">Standard Quality</option>
+<option value="0.85" selected>High Quality</option>
+<option value="0.95">Maximum Quality</option>
+</select>
+
+<button id="convertBtn" disabled>
+Convert PDF to JPG
+</button>
+
+<div id="progressBox">
+
+<p id="status">Preparing PDF...</p>
+
+<div class="track">
+<div id="bar"></div>
+</div>
+
+</div>
+
+<div id="error"></div>
+
+<button id="downloadAll">
+⬇ Download All Images (ZIP)
+</button>
+
+<div id="results"></div>
+
+<div class="info-section">
+
+<h2>How to Convert PDF to JPG Online?</h2>
+
+<ol>
+<li>Select a PDF file from your device.</li>
+<li>Choose your preferred JPG image quality.</li>
+<li>Click the Convert PDF to JPG button.</li>
+<li>Wait for all pages to convert.</li>
+<li>Download individual JPG images or all images in a ZIP file.</li>
+</ol>
+
+<h2>Why Use HerbMed PDF to JPG Converter?</h2>
+
+<ul>
+<li>Free online PDF to JPG conversion.</li>
+<li>Convert all PDF pages into separate images.</li>
+<li>Choose image quality.</li>
+<li>Download individual pages.</li>
+<li>Download all images in one ZIP file.</li>
+<li>Mobile and desktop friendly.</li>
+<li>No registration required.</li>
+<li>Files are processed locally in your browser.</li>
+</ul>
+
+<h2>Frequently Asked Questions</h2>
+
+<h3>Is this PDF to JPG converter free?</h3>
+<p>Yes. This tool is free to use.</p>
+
+<h3>Can I convert all PDF pages?</h3>
+<p>Yes. All pages of a supported PDF can be converted into separate JPG images.</p>
+
+<h3>Can I download images separately?</h3>
+<p>Yes. You can download each converted page individually or download all images in a ZIP file.</p>
+
+<h3>Are my PDF files uploaded to a server?</h3>
+<p>No. Files are processed locally in your browser.</p>
+
+<h3>Can I use this tool on mobile?</h3>
+<p>Yes. It works on supported mobile phones and computers.</p>
+
+<h3>Does image quality affect file size?</h3>
+<p>Yes. Higher JPG quality usually produces larger image files.</p>
+
+</div>
+
+<div class="footer">
+<p>HerbMed Tools - Free Online Tools</p>
+<a href="index.html">Back to Home</a>
+</div>
+
+</div>
+
+<!-- PDF.js Library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+<!-- JSZip Library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+<script>
+
+const fileInput=document.getElementById("pdfFile");
+const convertBtn=document.getElementById("convertBtn");
+const quality=document.getElementById("quality");
+const progressBox=document.getElementById("progressBox");
+const status=document.getElementById("status");
+const bar=document.getElementById("bar");
+const error=document.getElementById("error");
+const results=document.getElementById("results");
+const downloadAll=document.getElementById("downloadAll");
+
+let currentFile=null;
+let imageData=[];
+let zipBlob=null;
+let busy=false;
+
+pdfjsLib.GlobalWorkerOptions.workerSrc=
+"https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+fileInput.addEventListener("change",function(){
+
+currentFile=this.files[0]||null;
+
+error.textContent="";
+results.innerHTML="";
+downloadAll.style.display="none";
+imageData=[];
+zipBlob=null;
+
+if(currentFile){
+
+if(!currentFile.name.toLowerCase().endsWith(".pdf") &&
+currentFile.type!=="application/pdf"){
+
+error.textContent="Please select a valid PDF file.";
+currentFile=null;
+fileInput.value="";
+convertBtn.disabled=true;
+return;
+
+}
+
+if(currentFile.size>50*1024*1024){
+
+error.textContent="PDF file must be smaller than 50 MB.";
+currentFile=null;
+fileInput.value="";
+convertBtn.disabled=true;
+return;
+
+}
+
+convertBtn.disabled=false;
+
+}else{
+
+convertBtn.disabled=true;
+
+}
+
+});
+
+function formatSize(bytes){
+
+if(bytes<1024)return bytes+" B";
+
+if(bytes<1048576)
+return(bytes/1024).toFixed(2)+" KB";
+
+return(bytes/1048576).toFixed(2)+" MB";
+
+}
+
+convertBtn.addEventListener("click",async function(){
+
+if(!currentFile||busy)return;
+
+if(!window.pdfjsLib||!window.JSZip){
+
+error.textContent=
+"Required libraries could not load. Please check your internet connection.";
+
+return;
+
+}
+
+busy=true;
+convertBtn.disabled=true;
+downloadAll.style.display="none";
+results.innerHTML="";
+error.textContent="";
+imageData=[];
+zipBlob=null;
+
+progressBox.style.display="block";
+bar.style.width="0%";
+
+try{
+
+status.textContent="Loading PDF...";
+
+const buffer=await currentFile.arrayBuffer();
+
+const pdf=await pdfjsLib.getDocument({
+data:new Uint8Array(buffer)
+}).promise;
+
+const totalPages=pdf.numPages;
+
+if(totalPages>30){
+
+throw new Error(
+"Maximum 30 PDF pages are supported at one time."
+);
+
+}
+
+const jpgQuality=parseFloat(quality.value);
+
+for(let pageNumber=1;pageNumber<=totalPages;pageNumber++){
+
+status.textContent=
+"Converting page "+pageNumber+" of "+totalPages+"...";
+
+const page=await pdf.getPage(pageNumber);
+
+const viewport=page.getViewport({scale:1.5});
+
+const canvas=document.createElement("canvas");
+
+canvas.width=Math.floor(viewport.width);
+canvas.height=Math.floor(viewport.height);
+
+const context=canvas.getContext("2d");
+
+await page.render({
+canvasContext:context,
+viewport:viewport
+}).promise;
+
+const blob=await new Promise(resolve=>{
+
+canvas.toBlob(resolve,"image/jpeg",jpgQuality);
+
+});
+
+if(!blob){
+
+throw new Error("Unable to create JPG image.");
+
+}
+
+const imageUrl=URL.createObjectURL(blob);
+
+imageData.push({
+name:"page-"+pageNumber+".jpg",
+blob:blob,
+url:imageUrl
+});
+
+const card=document.createElement("div");
+card.className="image-card";
+
+const heading=document.createElement("p");
+heading.textContent=
+"Page "+pageNumber+" - "+formatSize(blob.size);
+
+const image=document.createElement("img");
+image.src=imageUrl;
+image.alt="Converted PDF page "+pageNumber;
+
+const button=document.createElement("button");
+button.textContent="Download Page "+pageNumber;
+
+button.addEventListener("click",function(){
+
+const link=document.createElement("a");
+link.href=imageUrl;
+link.download="page-"+pageNumber+".jpg";
+link.click();
+
+});
+
+card.appendChild(heading);
+card.appendChild(image);
+card.appendChild(button);
+
+results.appendChild(card);
+
+canvas.width=0;
+canvas.height=0;
+
+bar.style.width=
+Math.round(pageNumber/totalPages*90)+"%";
+
+await new Promise(resolve=>setTimeout(resolve,0));
+
+}
+
+status.textContent="Creating ZIP file...";
+
+const zip=new JSZip();
+
+imageData.forEach(function(item){
+
+zip.file(item.name,item.blob);
+
+});
+
+zipBlob=await zip.generateAsync({
+type:"blob"
+},{
+onUpdate:function(meta){
+
+status.textContent=
+"Creating ZIP: "+Math.round(meta.percent)+"%";
+
+}
+
+});
+
+bar.style.width="100%";
+
+status.textContent=
+"Conversion completed! "+totalPages+" pages converted.";
+
+downloadAll.style.display="block";
+
+}catch(err){
+
+error.textContent=
+"Conversion failed: "+(err.message||"Please try another PDF file.");
+
+status.textContent="Conversion could not be completed.";
+
+}finally{
+
+busy=false;
+convertBtn.disabled=false;
+
+}
+
+});
+
+downloadAll.addEventListener("click",function(){
+
+if(!zipBlob)return;
+
+const url=URL.createObjectURL(zipBlob);
+
+const link=document.createElement("a");
+link.href=url;
+link.download="herbmed-pdf-images.zip";
+document.body.appendChild(link);
+link.click();
+link.remove();
+
+setTimeout(function(){
+URL.revokeObjectURL(url);
+},10000);
+
+});
+
+</script>
+
+</body>
+</html>
