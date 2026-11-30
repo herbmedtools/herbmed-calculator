@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ٹیکسٹ / ایچ ٹی ایم ایل ٹو پی ڈی ایف کنورٹر | HerbMed Tools</title>
+  <meta name="description" content="مفت آن لائن ٹیکسٹ اور ایچ ٹی ایم ایل ٹو پی ڈی ایف ٹول۔ اپنا متن یا HTML کوڈ لکھیں اور باآسانی پی ڈی ایف ڈاؤن لوڈ کریں۔" />
+
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-WVX45KVJ');</script>
+  <!-- End Google Tag Manager -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --primary: #1b6b43;
+      --primary-dark: #134e31;
+      --bg: #f4f8f5;
+      --card: #ffffff;
+      --text: #1f2933;
+      --muted: #52606d;
+      --border: #d9e2ec;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: 'Noto Nastaliq Urdu', 'Inter', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.9;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.55rem;
+      color: var(--primary);
+      text-align: center;
+    }
+
+    .subtitle {
+      margin: 0 0 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    select, input[type="text"], textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    textarea {
+      min-height: 240px;
+      resize: vertical;
+      line-height: 1.9;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .chip-btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .chip-btn:hover {
+      background: #e6f2ec;
+      border-color: var(--primary);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btn-primary {
+      flex: 1;
+      min-width: 180px;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      padding: 12px 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .guide {
+      background: #f9fcfa;
+      border-right: 4px solid var(--primary);
+      padding: 14px 16px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+    }
+
+    .guide h2 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+
+    .guide ul {
+      margin: 0;
+      padding-right: 18px;
+    }
+
+    /* Printable Preview Area */
+    #print-area {
+      display: none;
+    }
+
+    @media print {
+      body {
+        background: #fff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      #print-area {
+        display: block !important;
+        width: 100%;
+      }
+    }
+
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+  </style>
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WVX45KVJ"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <div class="container no-print">
+    <div class="card">
+      <h1>ٹیکسٹ / ایچ ٹی ایم ایل ٹو پی ڈی ایف</h1>
+      <p class="subtitle">اپنا ٹیکسٹ یا HTML مواد لکھیں/پیسٹ کریں اور صاف پی ڈی ایف دستاویز تیار کریں</p>
+
+      <div class="controls">
+        <div class="field">
+          <label for="doc-title">دستاویز کا عنوان (اختیاری)</label>
+          <input type="text" id="doc-title" placeholder="مثلاً: ماہانہ حساب یا نوٹ" />
+        </div>
+
+        <div class="field">
+          <label for="mode-select">مواد کی قسم</label>
+          <select id="mode-select">
+            <option value="text" selected>سادہ ٹیکسٹ (Plain Text)</option>
+            <option value="html">ایچ ٹی ایم ایل (HTML Code)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="dir-select">سمت (Direction)</label>
+          <select id="dir-select">
+            <option value="rtl" selected>دائیں سے بائیں (RTL - اردو)</option>
+            <option value="ltr">بائیں سے دائیں (LTR - English)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="font-size-select">فونٹ سائز</label>
+          <select id="font-size-select">
+            <option value="14px">چھوٹا (14px)</option>
+            <option value="16px" selected>درمیانہ (16px)</option>
+            <option value="19px">بڑا (19px)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <button type="button" class="chip-btn" onclick="insertSample('urdu')">اردو نمونہ بھریں</button>
+        <button type="button" class="chip-btn" onclick="insertSample('english')">English Sample</button>
+        <button type="button" class="chip-btn" onclick="insertSample('html')">HTML نمونہ بھریں</button>
+        <button type="button" class="chip-btn" onclick="clearContent()">صاف کریں</button>
+      </div>
+
+      <div class="field">
+        <label for="content-input">ٹیکسٹ یا ایچ ٹی ایم ایل کوڈ درج کریں</label>
+        <textarea id="content-input" placeholder="یہاں اپنا ٹیکسٹ لکھیں یا پیسٹ کریں..."></textarea>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn-primary" onclick="generatePDF()">پی ڈی ایف تیار / ڈاؤن لوڈ کریں</button>
+        <button type="button" class="btn-secondary" onclick="window.location.href='index.html'">ہوم پیج پر جائیں</button>
+      </div>
+    </div>
+
+    <div class="card guide">
+      <h2>استعمال کا طریقہ</h2>
+      <ul>
+        <li><strong>مواد درج کریں:</strong> سادہ ٹیکسٹ کے لیے <em>Plain Text</em> اور ٹیگز/ہیڈنگز والے کوڈ کے لیے <em>HTML Code</em> منتخب کریں۔</li>
+        <li><strong>سمت اور سائز سیٹ کریں:</strong> اردو کے لیے <em>RTL</em> اور انگریزی کے لیے <em>LTR</em> رکھیں۔</li>
+        <li><strong>پی ڈی ایف محفوظ کریں:</strong> بٹن دبانے پر پرنٹ/پی ڈی ایف ونڈو کھلے گی؛ وہاں <strong>Save as PDF</strong> منتخب کر کے فائل محفوظ کر لیں۔</li>
+      </ul>
+    </div>
+  </div>
+
+  <div id="print-area"></div>
+
+  <script>
+    function escapeHTML(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function insertSample(type) {
+      const titleInput = document.getElementById("doc-title");
+      const modeSelect = document.getElementById("mode-select");
+      const dirSelect = document.getElementById("dir-select");
+      const textarea = document.getElementById("content-input");
+
+      if (type === "urdu") {
+        modeSelect.value = "text";
+        dirSelect.value = "rtl";
+        titleInput.value = "روزمرہ نوٹس";
+        textarea.value = "السلام علیکم!\nیہ ایک نمونہ پی ڈی ایف دستاویز ہے جو براہِ راست براؤزر میں تیار کی گئی ہے۔\nآپ اس ٹول سے نوٹس، رسیدیں یا مضامین آسانی سے پی ڈی ایف میں محفوظ کر سکتے ہیں۔";
+      } else if (type === "english") {
+        modeSelect.value = "text";
+        dirSelect.value = "ltr";
+        titleInput.value = "Daily Summary Note";
+        textarea.value = "Hello,\nThis document was generated directly in your browser using HerbMed Tools.\nYou can convert notes, checklists, or text snippets into clean PDFs.";
+      } else if (type === "html") {
+        modeSelect.value = "html";
+        dirSelect.value = "rtl";
+        titleInput.value = "ایچ ٹی ایم ایل رپورٹ";
+        textarea.value = "<h3>خلاصہ رپورٹ</h3><p>یہ <strong>ایچ ٹی ایم ایل</strong> کوڈ سے بنایا گیا پی ڈی ایف صفحہ ہے۔</p><ul><li>پہلا نکتہ</li><li>دوسرا نکتہ</li></ul>";
+      }
+    }
+
+    function clearContent() {
+      document.getElementById("doc-title").value = "";
+      document.getElementById("content-input").value = "";
+    }
+
+    function generatePDF() {
+      const rawTitle = document.getElementById("doc-title").value.trim();
+      const rawContent = document.getElementById("content-input").value;
+      const mode = document.getElementById("mode-select").value;
+      const dir = document.getElementById("dir-select").value;
+      const fontSize = document.getElementById("font-size-select").value;
+      const printArea = document.getElementById("print-area");
+
+      if (!rawContent.trim() && !rawTitle) {
+        alert("براہ کرم پہلے کچھ ٹیکسٹ یا ایچ ٹی ایم ایل کوڈ درج کریں۔");
+        return;
+      }
+
+      const safeTitle = escapeHTML(rawTitle);
+      const bodyHTML = mode === "html"
+        ? rawContent
+        : `<div style="white-space: pre-wrap;">${escapeHTML(rawContent)}</div>`;
+
+      printArea.innerHTML = `
+        <div dir="${dir}" style="font-size: ${fontSize}; color: #111; line-height: 1.9; font-family: 'Noto Nastaliq Urdu', 'Inter', sans-serif;">
+          ${safeTitle ? `<h2 style="margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px solid #ccc;">${safeTitle}</h2>` : ""}
+          ${bodyHTML}
+        </div>
+      `;
+
+      window.print();
+    }
+  </script>
+</body>
+</html>
