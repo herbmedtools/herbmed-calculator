@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ٹیکسٹ / ایچ ٹی ایم ایل ٹو پی ڈی ایف کنورٹر | HerbMed Tools</title>
-  <meta name="description" content="مفت آن لائن ٹیکسٹ اور ایچ ٹی ایم ایل ٹو پی ڈی ایف ٹول۔ اپنا متن یا HTML کوڈ لکھیں اور باآسانی پی ڈی ایف ڈاؤن لوڈ کریں۔" />
+  <meta name="description" content="مفت آن لائن ٹیکسٹ اور ایچ ٹی ایم ایل ٹو پی ڈی ایف ٹول۔ براہِ راست فائل ڈاؤن لوڈ کریں۔" />
 
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -13,6 +13,9 @@
   'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
   })(window,document,'script','dataLayer','GTM-WVX45KVJ');</script>
   <!-- End Google Tag Manager -->
+
+  <!-- jsPDF for direct client-side PDF download -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -29,9 +32,7 @@
       --border: #d9e2ec;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -42,10 +43,7 @@
       line-height: 1.9;
     }
 
-    .container {
-      max-width: 820px;
-      margin: 0 auto;
-    }
+    .container { max-width: 820px; margin: 0 auto; }
 
     .card {
       background: var(--card);
@@ -82,7 +80,6 @@
       font-size: 0.88rem;
       font-weight: 600;
       margin-bottom: 6px;
-      color: var(--text);
     }
 
     select, input[type="text"], textarea {
@@ -97,7 +94,7 @@
     }
 
     textarea {
-      min-height: 240px;
+      min-height: 220px;
       resize: vertical;
       line-height: 1.9;
     }
@@ -118,11 +115,6 @@
       font-family: inherit;
       font-size: 0.85rem;
       cursor: pointer;
-    }
-
-    .chip-btn:hover {
-      background: #e6f2ec;
-      border-color: var(--primary);
     }
 
     .actions {
@@ -146,9 +138,7 @@
       cursor: pointer;
     }
 
-    .btn-primary:hover {
-      background: var(--primary-dark);
-    }
+    .btn-primary:hover { background: var(--primary-dark); }
 
     .btn-secondary {
       padding: 12px 16px;
@@ -161,50 +151,20 @@
       cursor: pointer;
     }
 
+    .status-msg {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: var(--primary-dark);
+      font-weight: 600;
+      min-height: 24px;
+    }
+
     .guide {
       background: #f9fcfa;
       border-right: 4px solid var(--primary);
       padding: 14px 16px;
       border-radius: 10px;
       font-size: 0.9rem;
-    }
-
-    .guide h2 {
-      margin: 0 0 8px;
-      font-size: 1.05rem;
-      color: var(--primary);
-    }
-
-    .guide ul {
-      margin: 0;
-      padding-right: 18px;
-    }
-
-    /* Printable Preview Area */
-    #print-area {
-      display: none;
-    }
-
-    @media print {
-      body {
-        background: #fff !important;
-        padding: 0 !important;
-        margin: 0 !important;
-      }
-
-      .no-print {
-        display: none !important;
-      }
-
-      #print-area {
-        display: block !important;
-        width: 100%;
-      }
-    }
-
-    @page {
-      size: A4;
-      margin: 15mm;
     }
   </style>
 </head>
@@ -214,15 +174,15 @@
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
 
-  <div class="container no-print">
+  <div class="container">
     <div class="card">
       <h1>ٹیکسٹ / ایچ ٹی ایم ایل ٹو پی ڈی ایف</h1>
-      <p class="subtitle">اپنا ٹیکسٹ یا HTML مواد لکھیں/پیسٹ کریں اور صاف پی ڈی ایف دستاویز تیار کریں</p>
+      <p class="subtitle">بغیر لوکیشن پوچھے براہِ راست ڈاؤن لوڈ کریں اور نوٹیفکیشن سے کھولیں</p>
 
       <div class="controls">
         <div class="field">
-          <label for="doc-title">دستاویز کا عنوان (اختیاری)</label>
-          <input type="text" id="doc-title" placeholder="مثلاً: ماہانہ حساب یا نوٹ" />
+          <label for="doc-title">فائل / دستاویز کا نام</label>
+          <input type="text" id="doc-title" placeholder="مثلاً: daily-note یا نوٹ" />
         </div>
 
         <div class="field">
@@ -252,9 +212,9 @@
       </div>
 
       <div class="toolbar">
-        <button type="button" class="chip-btn" onclick="insertSample('urdu')">اردو نمونہ بھریں</button>
+        <button type="button" class="chip-btn" onclick="insertSample('urdu')">اردو نمونہ</button>
         <button type="button" class="chip-btn" onclick="insertSample('english')">English Sample</button>
-        <button type="button" class="chip-btn" onclick="insertSample('html')">HTML نمونہ بھریں</button>
+        <button type="button" class="chip-btn" onclick="insertSample('html')">HTML نمونہ</button>
         <button type="button" class="chip-btn" onclick="clearContent()">صاف کریں</button>
       </div>
 
@@ -264,22 +224,20 @@
       </div>
 
       <div class="actions">
-        <button type="button" class="btn-primary" onclick="generatePDF()">پی ڈی ایف تیار / ڈاؤن لوڈ کریں</button>
-        <button type="button" class="btn-secondary" onclick="window.location.href='index.html'">ہوم پیج پر جائیں</button>
+        <button type="button" class="btn-primary" onclick="directDownload()">براہِ راست ڈاؤن لوڈ کریں</button>
+        <button type="button" class="btn-secondary" onclick="window.location.href='index.html'">ہوم پیج</button>
       </div>
+      <div id="status-msg" class="status-msg"></div>
     </div>
 
-    <div class="card guide">
-      <h2>استعمال کا طریقہ</h2>
-      <ul>
-        <li><strong>مواد درج کریں:</strong> سادہ ٹیکسٹ کے لیے <em>Plain Text</em> اور ٹیگز/ہیڈنگز والے کوڈ کے لیے <em>HTML Code</em> منتخب کریں۔</li>
-        <li><strong>سمت اور سائز سیٹ کریں:</strong> اردو کے لیے <em>RTL</em> اور انگریزی کے لیے <em>LTR</em> رکھیں۔</li>
-        <li><strong>پی ڈی ایف محفوظ کریں:</strong> بٹن دبانے پر پرنٹ/پی ڈی ایف ونڈو کھلے گی؛ وہاں <strong>Save as PDF</strong> منتخب کر کے فائل محفوظ کر لیں۔</li>
-      </ul>
+      <div class="card guide">
+      <strong>نوٹ:</strong>
+       اینڈرائیڈ کروم میں لائیو ویب سائٹ سے ڈاؤن لوڈ شروع ہوتے ہی نوٹیفکیشن بار میں ڈاؤن لوڈ کا نشان آتا ہے؛ مکمل ہونے پر وہاں ٹیپ کر کے فائل براہِ راست کھولی جا سکتی ہے۔ اگر کروم میں <em>"Download location"</em> کا آپشن آن ہو تو Chrome Settings &gt; Downloads سے اسے <strong>Ask where to save files</strong> کے بجائے ڈیفالٹ فولڈر پر رکھیں۔
+    </div>
+ 
+      اینڈرائیڈ کروم میں ڈاؤن لوڈ شروع ہوتے ہی نوٹیفکیشن بار میں ڈاؤن لوڈ کا نشان آتا ہے؛ مکمل ہونے پر وہاں ٹیپ کر کے فائل براہِ راست کھولی جا سکتی ہے۔ اگر کروم میں *"Download location"* کا آپشن آن ہو تو Chrome Settings &gt; Downloads سے اسے **Ask where to save files** کے بجائے ڈیفالٹ فولڈر پر رکھیں۔
     </div>
   </div>
-
-  <div id="print-area"></div>
 
   <script>
     function escapeHTML(str) {
@@ -291,6 +249,29 @@
         .replace(/'/g, "&#039;");
     }
 
+    function hasUrduOrArabic(text) {
+      return /[\u0600-\u06FF]/.test(text);
+    }
+
+    function sanitizeFileName(name, fallback) {
+      const cleaned = (name || "")
+        .trim()
+        .replace(/[\\/:*?"<>|]+/g, "-")
+        .replace(/\s+/g, "-");
+      return cleaned || fallback;
+    }
+
+    function triggerBlobDownload(blob, fileName) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
+
     function insertSample(type) {
       const titleInput = document.getElementById("doc-title");
       const modeSelect = document.getElementById("mode-select");
@@ -300,52 +281,118 @@
       if (type === "urdu") {
         modeSelect.value = "text";
         dirSelect.value = "rtl";
-        titleInput.value = "روزمرہ نوٹس";
-        textarea.value = "السلام علیکم!\nیہ ایک نمونہ پی ڈی ایف دستاویز ہے جو براہِ راست براؤزر میں تیار کی گئی ہے۔\nآپ اس ٹول سے نوٹس، رسیدیں یا مضامین آسانی سے پی ڈی ایف میں محفوظ کر سکتے ہیں۔";
+        titleInput.value = "rozmara-note";
+        textarea.value = "السلام علیکم!\nیہ ایک نمونہ دستاویز ہے جو براہِ راست ڈاؤن لوڈ ہوتی ہے۔\nنوٹیفکیشن بار سے آپ اسے فوراً کھول سکتے ہیں۔";
       } else if (type === "english") {
         modeSelect.value = "text";
         dirSelect.value = "ltr";
-        titleInput.value = "Daily Summary Note";
-        textarea.value = "Hello,\nThis document was generated directly in your browser using HerbMed Tools.\nYou can convert notes, checklists, or text snippets into clean PDFs.";
+        titleInput.value = "daily-note";
+        textarea.value = "Hello,\nThis PDF file is downloaded directly to your Downloads folder.\nTap the notification bar to open it immediately.";
       } else if (type === "html") {
         modeSelect.value = "html";
         dirSelect.value = "rtl";
-        titleInput.value = "ایچ ٹی ایم ایل رپورٹ";
-        textarea.value = "<h3>خلاصہ رپورٹ</h3><p>یہ <strong>ایچ ٹی ایم ایل</strong> کوڈ سے بنایا گیا پی ڈی ایف صفحہ ہے۔</p><ul><li>پہلا نکتہ</li><li>دوسرا نکتہ</li></ul>";
+        titleInput.value = "report-sample";
+        textarea.value = "<h3>خلاصہ رپورٹ</h3><p>یہ <strong>HTML</strong> سے تیار کی گئی دستاویز ہے۔</p>";
       }
     }
 
     function clearContent() {
       document.getElementById("doc-title").value = "";
       document.getElementById("content-input").value = "";
+      document.getElementById("status-msg").textContent = "";
     }
 
-    function generatePDF() {
+    function directDownload() {
       const rawTitle = document.getElementById("doc-title").value.trim();
       const rawContent = document.getElementById("content-input").value;
       const mode = document.getElementById("mode-select").value;
       const dir = document.getElementById("dir-select").value;
       const fontSize = document.getElementById("font-size-select").value;
-      const printArea = document.getElementById("print-area");
+      const statusEl = document.getElementById("status-msg");
 
       if (!rawContent.trim() && !rawTitle) {
-        alert("براہ کرم پہلے کچھ ٹیکسٹ یا ایچ ٹی ایم ایل کوڈ درج کریں۔");
+        statusEl.textContent = "براہ کرم پہلے کچھ ٹیکسٹ یا کوڈ درج کریں۔";
         return;
       }
 
-      const safeTitle = escapeHTML(rawTitle);
-      const bodyHTML = mode === "html"
-        ? rawContent
-        : `<div style="white-space: pre-wrap;">${escapeHTML(rawContent)}</div>`;
+      const combinedText = rawTitle + " " + rawContent;
+      const baseName = sanitizeFileName(rawTitle, "herbmed-document");
 
-      printArea.innerHTML = `
-        <div dir="${dir}" style="font-size: ${fontSize}; color: #111; line-height: 1.9; font-family: 'Noto Nastaliq Urdu', 'Inter', sans-serif;">
-          ${safeTitle ? `<h2 style="margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px solid #ccc;">${safeTitle}</h2>` : ""}
-          ${bodyHTML}
-        </div>
-      `;
+      // If Urdu/Arabic text is present or HTML mode is selected, download standalone HTML with full RTL & Nastaliq support
+      if (hasUrduOrArabic(combinedText) || mode === "html") {
+        const bodyContent = mode === "html"
+          ? rawContent
+          : `<div style="white-space: pre-wrap;">${escapeHTML(rawContent)}</div>`;
 
-      window.print();
+        const htmlDoc = `<!DOCTYPE html>
+<html lang="${dir === "rtl" ? "ur" : "en"}" dir="${dir}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${escapeHTML(rawTitle || "Document")}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      margin: 24px;
+      font-family: 'Noto Nastaliq Urdu', 'Inter', sans-serif;
+      font-size: ${fontSize};
+      line-height: 1.9;
+      color: #111827;
+      background: #ffffff;
+    }
+    h1, h2, h3 { margin-top: 0; color: #1b6b43; }
+  </style>
+</head>
+<body>
+  ${rawTitle ? `<h2>${escapeHTML(rawTitle)}</h2><hr />` : ""}
+  ${bodyContent}
+</body>
+</html>`;
+
+        const blob = new Blob([htmlDoc], { type: "text/html;charset=utf-8" });
+        const fileName = `${baseName}.html`;
+        triggerBlobDownload(blob, fileName);
+        statusEl.textContent = `ڈاؤن لوڈ شروع ہو گئی: ${fileName} (اردو رسم الخط محفوظ رکھنے کے لیے HTML فارمیٹ استعمال ہوا)`;
+        return;
+      }
+
+      // Direct .pdf download for plain English/ASCII text without print dialog
+      if (window.jspdf && window.jspdf.jsPDF) {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ unit: "pt", format: "a4" });
+        const margin = 40;
+        const pageWidth = doc.internal.pageSize.getWidth();
+        const maxWidth = pageWidth - margin * 2;
+        let y = 50;
+
+        const ptSize = parseInt(fontSize, 10) || 14;
+        doc.setFont("helvetica", "normal");
+
+        if (rawTitle) {
+          doc.setFontSize(ptSize + 4);
+          const titleLines = doc.splitTextToSize(rawTitle, maxWidth);
+          doc.text(titleLines, margin, y);
+          y += titleLines.length * (ptSize + 8) + 8;
+        }
+
+        doc.setFontSize(ptSize);
+        const lines = doc.splitTextToSize(rawContent, maxWidth);
+        const lineHeight = ptSize * 1.45;
+        const pageHeight = doc.internal.pageSize.getHeight();
+
+        for (let i = 0; i < lines.length; i++) {
+          if (y + lineHeight > pageHeight - margin) {
+            doc.addPage();
+            y = margin;
+          }
+          doc.text(lines[i], margin, y);
+          y += lineHeight;
+        }
+
+        const fileName = `${baseName}.pdf`;
+        doc.save(fileName);
+        statusEl.textContent = `براہِ راست PDF ڈاؤن لوڈ ہو گئی: ${fileName}`;
+      }
     }
   </script>
 </body>
