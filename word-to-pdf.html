@@ -1,0 +1,384 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Word to PDF Converter - HerbMed Tools</title>
+<meta name="description" content="Convert Urdu and English text or Word DOCX documents into PDF. Create and save A4 PDF documents easily with HerbMed Tools.">
+<link rel="canonical" href="https://herbmedtools.github.io/herbmed-calculator/word-to-pdf.html">
+
+<!-- Google Tag Manager -->
+<script>
+(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
+j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-WVX45KVJ');
+</script>
+<!-- End Google Tag Manager -->
+
+<script src="https://unpkg.com/mammoth/mammoth.browser.min.js"></script>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f1f5f9;
+ color:#263445;
+}
+header{
+ background:#123c63;
+ color:white;
+ text-align:center;
+ padding:24px 12px;
+}
+header h1{margin:0 0 8px;font-size:25px}
+header p{margin:0;font-size:15px}
+.container{
+ max-width:850px;
+ margin:22px auto;
+ padding:18px;
+}
+.card{
+ background:white;
+ padding:20px;
+ border-radius:14px;
+ box-shadow:0 3px 12px #00000012;
+}
+label{
+ display:block;
+ font-weight:bold;
+ margin:16px 0 8px;
+}
+input,select{
+ width:100%;
+ padding:13px;
+ border:1px solid #cbd5e1;
+ border-radius:8px;
+ font-size:16px;
+ background:white;
+}
+.editor{
+ width:100%;
+ min-height:320px;
+ padding:15px;
+ border:1px solid #cbd5e1;
+ border-radius:8px;
+ background:white;
+ font-size:17px;
+ line-height:1.9;
+ overflow-wrap:anywhere;
+ outline:none;
+}
+.editor:empty:before{
+ content:attr(data-placeholder);
+ color:#999;
+}
+.toolbar{
+ display:flex;
+ flex-wrap:wrap;
+ gap:8px;
+ margin:12px 0;
+}
+.toolbar button{
+ padding:9px 13px;
+ background:#e7eef5;
+ color:#123c63;
+ border:1px solid #cbd5e1;
+ border-radius:7px;
+ font-weight:bold;
+}
+.main-btn{
+ width:100%;
+ border:0;
+ padding:15px;
+ margin-top:18px;
+ border-radius:9px;
+ background:#087b69;
+ color:white;
+ font-size:17px;
+ font-weight:bold;
+}
+.secondary{
+ background:#123c63;
+}
+.note{
+ color:#64748b;
+ font-size:14px;
+ line-height:1.7;
+}
+#status{
+ margin-top:12px;
+ color:#087b69;
+ font-weight:bold;
+}
+footer{
+ text-align:center;
+ padding:25px;
+ background:#123c63;
+ color:white;
+ margin-top:30px;
+}
+footer a{color:white;margin:8px}
+@media(max-width:600px){
+ .container{padding:12px}
+ .card{padding:15px}
+}
+@media print{
+ @page{
+  size:A4;
+  margin:20mm;
+ }
+ body{
+  background:white;
+  color:black;
+ }
+ header,.container,.toolbar,footer,.no-print{
+  display:none !important;
+ }
+ #printArea{
+  display:block !important;
+  width:100%;
+  font-family:Arial,sans-serif;
+  color:#000;
+  font-size:12pt;
+  line-height:1.8;
+  overflow-wrap:anywhere;
+ }
+ #printTitle{
+  font-size:20pt;
+  text-align:center;
+  margin:0 0 22px;
+ }
+ #printContent{
+  white-space:normal;
+ }
+ #printContent p{margin:0 0 12px}
+ #printContent img{max-width:100%}
+}
+#printArea{display:none}
+</style>
+</head>
+
+<body>
+
+<noscript>
+<iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WVX45KVJ"
+height="0" width="0" style="display:none;visibility:hidden"></iframe>
+</noscript>
+
+<header>
+<h1>Word to PDF Converter</h1>
+<p>Convert Urdu and English Documents into PDF</p>
+</header>
+
+<div class="container">
+<div class="card">
+
+<h2>Convert Your Document to PDF</h2>
+<p class="note">
+اپنا مضمون، پوسٹ، نوٹس یا کتاب کا متن یہاں پیسٹ کریں،
+یا Word کی DOCX فائل اپلوڈ کریں۔
+</p>
+
+<label for="docFile">Upload Word File (.docx)</label>
+<input type="file" id="docFile" accept=".docx">
+
+<p class="note">
+صرف DOCX فائل سپورٹ ہوتی ہے۔ پیچیدہ Word ڈیزائن یا تصاویر
+کی اصل شکل مکمل طور پر برقرار رہنے کی ضمانت نہیں۔
+</p>
+
+<label for="docTitle">Document Title / دستاویز کا عنوان</label>
+<input type="text" id="docTitle" placeholder="Enter document title">
+
+<label for="direction">Text Direction / تحریر کی سمت</label>
+<select id="direction">
+<option value="auto">Auto Detect</option>
+<option value="rtl">Right to Left (Urdu)</option>
+<option value="ltr">Left to Right (English)</option>
+</select>
+
+<label>Write or Paste Your Text / اپنی تحریر یہاں شامل کریں</label>
+
+<div class="toolbar">
+<button type="button" onclick="formatText('bold')">Bold</button>
+<button type="button" onclick="formatText('italic')">Italic</button>
+<button type="button" onclick="formatText('underline')">Underline</button>
+<button type="button" onclick="formatText('insertUnorderedList')">• List</button>
+</div>
+
+<div id="editor" class="editor"
+contenteditable="true"
+data-placeholder="یہاں اپنی اردو یا انگریزی تحریر لکھیں یا پیسٹ کریں..."
+dir="auto"></div>
+
+<button class="main-btn" type="button" onclick="makePDF()">
+Print / Save as PDF
+</button>
+
+<button class="main-btn secondary" type="button" onclick="clearDocument()">
+Clear Document
+</button>
+
+<div id="status"></div>
+
+<hr style="margin:22px 0;border:0;border-top:1px solid #ddd">
+
+<p class="note">
+PDF محفوظ کرنے کا طریقہ:
+<br>
+1. Print / Save as PDF دبائیں۔
+<br>
+2. موبائل کے پرنٹ مینو میں Save as PDF منتخب کریں۔
+<br>
+3. Save بٹن دبا کر فائل محفوظ کر لیں۔
+<br><br>
+آپ کی تحریر کسی سرور پر اپلوڈ نہیں ہوتی؛ PDF آپ کے براؤزر کے ذریعے تیار ہوتی ہے۔
+</p>
+
+</div>
+</div>
+
+<div id="printArea">
+<h1 id="printTitle"></h1>
+<div id="printContent"></div>
+</div>
+
+<footer>
+<p>© 2026 HerbMed Tools. All Rights Reserved.</p>
+<a href="index.html">Home</a>
+<a href="about.html">About Us</a>
+<a href="contact.html">Contact Us</a>
+<a href="privacy-policy.html">Privacy Policy</a>
+</footer>
+
+<script>
+const editor = document.getElementById("editor");
+const fileInput = document.getElementById("docFile");
+const statusBox = document.getElementById("status");
+
+function formatText(command){
+ editor.focus();
+ document.execCommand(command,false,null);
+}
+
+function clearDocument(){
+ if(!confirm("Are you sure you want to clear the document?")) return;
+
+ editor.innerHTML="";
+ document.getElementById("docTitle").value="";
+ fileInput.value="";
+ statusBox.textContent="Document cleared.";
+}
+
+function detectDirection(text){
+ const rtlChars = (text.match(/[\u0590-\u08FF]/g)||[]).length;
+ const ltrChars = (text.match(/[A-Za-z]/g)||[]).length;
+ return rtlChars > ltrChars ? "rtl" : "ltr";
+}
+
+function cleanWordHTML(html){
+ const parser = new DOMParser();
+ const doc = parser.parseFromString(html,"text/html");
+ const allowed = [
+  "P","DIV","BR","H1","H2","H3","H4",
+  "STRONG","B","EM","I","U","UL","OL",
+  "LI","BLOCKQUOTE","TABLE","THEAD",
+  "TBODY","TR","TD","TH","A"
+ ];
+
+ function cleanNode(node){
+  [...node.childNodes].forEach(child=>{
+   if(child.nodeType===1){
+    if(!allowed.includes(child.tagName)){
+     child.replaceWith(...child.childNodes);
+    }else{
+     [...child.attributes].forEach(attr=>{
+      if(attr.name!=="href" && attr.name!=="colspan" &&
+         attr.name!=="rowspan"){
+       child.removeAttribute(attr.name);
+      }
+     });
+     cleanNode(child);
+    }
+   }
+  });
+ }
+ cleanNode(doc.body);
+ return doc.body.innerHTML;
+}
+
+fileInput.addEventListener("change",async function(){
+ const file=this.files[0];
+ if(!file) return;
+
+ if(!file.name.toLowerCase().endsWith(".docx")){
+  statusBox.textContent="Please select a DOCX file.";
+  this.value="";
+  return;
+ }
+
+ if(!window.mammoth){
+  statusBox.textContent="Word converter library could not load. Check your internet connection.";
+  return;
+ }
+
+ statusBox.textContent="Reading Word document...";
+
+ try{
+  const buffer=await file.arrayBuffer();
+  const result=await mammoth.convertToHtml({arrayBuffer:buffer});
+  editor.innerHTML=cleanWordHTML(result.value);
+
+  if(!document.getElementById("docTitle").value){
+   document.getElementById("docTitle").value=
+    file.name.replace(/\.docx$/i,"");
+  }
+
+  statusBox.textContent="Word document loaded successfully.";
+ }catch(error){
+  statusBox.textContent="Unable to read this Word file.";
+ }
+});
+
+function makePDF(){
+ const content=editor.innerHTML.trim();
+ const plainText=editor.innerText.trim();
+
+ if(!plainText){
+  alert("Please enter or upload some text first.");
+  return;
+ }
+
+ const title=document.getElementById("docTitle").value.trim();
+ const direction=document.getElementById("direction").value;
+
+ const finalDirection=
+  direction==="auto" ? detectDirection(plainText) : direction;
+
+ document.getElementById("printTitle").textContent=title;
+ const printContent=document.getElementById("printContent");
+ printContent.innerHTML=content;
+
+ printContent.dir=finalDirection;
+ printContent.style.textAlign=
+  finalDirection==="rtl" ? "right" : "left";
+
+ document.getElementById("printTitle").dir=finalDirection;
+
+ statusBox.textContent="Print menu opening...";
+
+ setTimeout(()=>{
+  window.print();
+  statusBox.textContent=
+   "Choose Save as PDF in the print menu to save your document.";
+ },300);
+}
+</script>
+
+</body>
+</html>
