@@ -112,4 +112,10 @@
 <url>
   <loc>https://herbmedtools.github.io/herbmed-calculator/terms.html</loc>
 </url>
+<url>
+  <loc>https://herbmedtools.github.io/herbmed-calculator/text-to-pdf.html</loc>
+  <changefreq>weekly</changefreq>
+  <priority>0.8</priority>
+</url>
+
 </urlset>
