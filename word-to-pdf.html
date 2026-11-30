@@ -185,7 +185,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe>
 </p>
 
 <label for="docFile">Upload Word File (.docx)</label>
-<input type="file" id="docFile" accept=".docx">
+<input type="file" id="docFile" accept=".docx,.html,.htm,.txt">
 
 <p class="note">
 صرف DOCX فائل سپورٹ ہوتی ہے۔ پیچیدہ Word ڈیزائن یا تصاویر
@@ -312,36 +312,53 @@ function cleanWordHTML(html){
  return doc.body.innerHTML;
 }
 
-fileInput.addEventListener("change",async function(){
- const file=this.files[0];
+
+
+fileInput.addEventListener("change", async function(){
+ const file = this.files[0];
  if(!file) return;
 
- if(!file.name.toLowerCase().endsWith(".docx")){
-  statusBox.textContent="Please select a DOCX file.";
-  this.value="";
-  return;
- }
+ const extension = file.name.split(".").pop().toLowerCase();
 
- if(!window.mammoth){
-  statusBox.textContent="Word converter library could not load. Check your internet connection.";
-  return;
- }
+ statusBox.textContent = "Reading document...";
 
- statusBox.textContent="Reading Word document...";
+ try {
+   if(extension === "txt") {
+     const text = await file.text();
+     editor.innerHTML = "";
 
- try{
-  const buffer=await file.arrayBuffer();
-  const result=await mammoth.convertToHtml({arrayBuffer:buffer});
-  editor.innerHTML=cleanWordHTML(result.value);
+     text.split(/\r?\n/).forEach(line => {
+       const p = document.createElement("p");
+       p.textContent = line || "\u00a0";
+       editor.appendChild(p);
+     });
 
-  if(!document.getElementById("docTitle").value){
-   document.getElementById("docTitle").value=
-    file.name.replace(/\.docx$/i,"");
-  }
+     statusBox.textContent = "Text file loaded successfully.";
+   }
+   else if(extension === "docx") {
+     if(!window.mammoth) {
+       throw new Error("Word library not loaded");
+     }
 
-  statusBox.textContent="Word document loaded successfully.";
- }catch(error){
-  statusBox.textContent="Unable to read this Word file.";
+     const buffer = await file.arrayBuffer();
+     const result = await mammoth.convertToHtml({
+       arrayBuffer: buffer
+     });
+
+     editor.innerHTML = cleanWordHTML(result.value);
+     statusBox.textContent = "Word document loaded successfully.";
+   }
+   else {
+     throw new Error("Unsupported file type");
+   }
+
+   if(!document.getElementById("docTitle").value) {
+     document.getElementById("docTitle").value =
+       file.name.replace(/\.[^.]+$/, "");
+   }
+
+ } catch(error) {
+   statusBox.textContent = "Unable to read this file.";
  }
 });
 
