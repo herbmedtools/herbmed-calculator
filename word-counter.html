@@ -1,0 +1,381 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Word Counter - Count Words and Characters | HerbMed Tools</title>
+
+<meta name="description" content="Free online word counter to count words, characters, sentences, paragraphs and reading time. Fast, simple and mobile-friendly.">
+
+<meta name="keywords" content="word counter, character counter, online word counter, text counter">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #eaf3fa;
+    margin: 0;
+    padding: 20px 10px;
+    color: #222;
+}
+
+.container {
+    max-width: 650px;
+    margin: auto;
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+}
+
+h1 {
+    text-align: center;
+    color: #1976d2;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    text-align: center;
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+textarea {
+    width: 100%;
+    height: 250px;
+    padding: 15px;
+    font-size: 17px;
+    border: 2px solid #ccc;
+    border-radius: 12px;
+    resize: vertical;
+    outline: none;
+}
+
+textarea:focus {
+    border-color: #1976d2;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.stat-box {
+    background: #f0f7ff;
+    padding: 18px 10px;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid #d6e7f7;
+}
+
+.stat-box h3 {
+    color: #1976d2;
+    margin: 0 0 10px;
+    font-size: 16px;
+}
+
+.stat-box p {
+    font-size: 26px;
+    font-weight: bold;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+button {
+    border: none;
+    border-radius: 9px;
+    padding: 14px 22px;
+    font-size: 16px;
+    color: white;
+    background: #1976d2;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #125ca5;
+}
+
+.clear-btn {
+    background: #e53935;
+}
+
+.clear-btn:hover {
+    background: #c62828;
+}
+
+.message {
+    text-align: center;
+    color: #16834a;
+    margin-top: 12px;
+    min-height: 20px;
+}
+
+.info {
+    margin-top: 30px;
+    padding: 20px;
+    background: #f8f9fa;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    line-height: 1.7;
+}
+
+.info h2 {
+    color: #1976d2;
+    font-size: 22px;
+}
+
+footer {
+    text-align: center;
+    color: #777;
+    margin-top: 30px;
+    font-size: 15px;
+}
+
+@media (max-width: 400px) {
+    .container {
+        padding: 18px;
+    }
+
+    h1 {
+        font-size: 27px;
+    }
+
+    button {
+        padding: 12px 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>HerbMed Word Counter</h1>
+
+<p class="subtitle">
+Free Online Word and Character Counter
+</p>
+
+<textarea id="textInput"
+placeholder="Type or paste your text here..."></textarea>
+
+<div class="stats">
+
+<div class="stat-box">
+<h3>Words</h3>
+<p id="words">0</p>
+</div>
+
+<div class="stat-box">
+<h3>Characters</h3>
+<p id="characters">0</p>
+</div>
+
+<div class="stat-box">
+<h3>Characters Without Spaces</h3>
+<p id="noSpaces">0</p>
+</div>
+
+<div class="stat-box">
+<h3>Sentences</h3>
+<p id="sentences">0</p>
+</div>
+
+<div class="stat-box">
+<h3>Paragraphs</h3>
+<p id="paragraphs">0</p>
+</div>
+
+<div class="stat-box">
+<h3>Reading Time</h3>
+<p id="readingTime">0 min</p>
+</div>
+
+</div>
+
+<div class="buttons">
+
+<button onclick="copyText()">Copy Text</button>
+
+<button class="clear-btn" onclick="clearText()">
+Clear
+</button>
+
+</div>
+
+<p class="message" id="message"></p>
+
+<div class="info">
+
+<h2>How to Use This Word Counter</h2>
+
+<p>
+Enter or paste your text into the text box above.
+The tool automatically counts words, characters,
+sentences and paragraphs.
+</p>
+
+<p>
+You can also check the estimated reading time
+and copy your text with one click.
+</p>
+
+<p>
+This free online word counter works directly
+in your browser. Your text is not uploaded
+to a server.
+</p>
+
+</div>
+
+<footer>
+HerbMed Tools | 2026
+</footer>
+
+</div>
+
+<script>
+
+const textInput = document.getElementById("textInput");
+
+function countText() {
+
+    const text = textInput.value;
+
+    // Count words
+    const trimmedText = text.trim();
+
+    const words = trimmedText === ""
+        ? 0
+        : trimmedText.split(/\s+/u).length;
+
+    // Count characters
+    const characters = [...text].length;
+
+    // Count characters without whitespace
+    const noSpaces = [...text.replace(/\s/gu, "")].length;
+
+    // Count sentences
+    const sentenceMatches = text.match(/[.!?]+(?=\s|$)/gu);
+    const sentences = sentenceMatches
+        ? sentenceMatches.length
+        : 0;
+
+    // Count paragraphs
+    const paragraphs = text
+        .split(/\n+/u)
+        .filter(p => p.trim().length > 0)
+        .length;
+
+    // Estimate reading time (200 words per minute)
+    const minutes = words / 200;
+
+    let readingTime;
+
+    if (words === 0) {
+        readingTime = "0 min";
+    } else if (minutes < 1) {
+        readingTime = "Less than 1 min";
+    } else {
+        readingTime = Math.ceil(minutes) + " min";
+    }
+
+    document.getElementById("words").textContent = words;
+
+    document.getElementById("characters").textContent =
+        characters;
+
+    document.getElementById("noSpaces").textContent =
+        noSpaces;
+
+    document.getElementById("sentences").textContent =
+        sentences;
+
+    document.getElementById("paragraphs").textContent =
+        paragraphs;
+
+    document.getElementById("readingTime").textContent =
+        readingTime;
+}
+
+textInput.addEventListener("input", countText);
+
+function copyText() {
+
+    const text = textInput.value;
+    const message = document.getElementById("message");
+
+    if (text.trim() === "") {
+        message.textContent = "Please enter some text first.";
+        return;
+    }
+
+    if (navigator.clipboard && window.isSecureContext) {
+
+        navigator.clipboard.writeText(text)
+            .then(() => {
+                message.textContent = "Text copied successfully!";
+            })
+            .catch(() => {
+                fallbackCopy(text);
+            });
+
+    } else {
+        fallbackCopy(text);
+    }
+}
+
+function fallbackCopy(text) {
+
+    const temp = document.createElement("textarea");
+
+    temp.value = text;
+    temp.style.position = "fixed";
+    temp.style.left = "-9999px";
+
+    document.body.appendChild(temp);
+
+    temp.select();
+
+    try {
+        document.execCommand("copy");
+        document.getElementById("message").textContent =
+            "Text copied successfully!";
+    } catch (error) {
+        document.getElementById("message").textContent =
+            "Copy failed. Please select and copy manually.";
+    }
+
+    document.body.removeChild(temp);
+}
+
+function clearText() {
+
+    textInput.value = "";
+
+    document.getElementById("message").textContent = "";
+
+    countText();
+}
+
+</script>
+
+</body>
+</html>
