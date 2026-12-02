@@ -1,0 +1,373 @@
+
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Video Cutter & Reel Maker - HerbMed Tools</title>
+<meta name="description" content="مفت آن لائن ویڈیو کٹر۔ اپنی ویڈیو کا مطلوبہ حصہ کاٹیں اور MP4 میں محفوظ کریں۔">
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f3f6f8;
+  color:#222;
+  line-height:1.7;
+}
+header{
+  background:#176b45;
+  color:white;
+  text-align:center;
+  padding:22px 12px;
+}
+header h1{margin:0;font-size:25px}
+header p{margin:5px 0 0}
+.container{
+  max-width:720px;
+  margin:20px auto;
+  padding:15px;
+}
+.card{
+  background:white;
+  padding:20px;
+  border-radius:12px;
+  box-shadow:0 2px 10px #00000010;
+  margin-bottom:18px;
+}
+h2{font-size:20px;margin-top:0}
+input,button{
+  font-size:16px;
+  padding:12px;
+  border-radius:8px;
+}
+input[type=file]{
+  width:100%;
+  border:1px solid #ccc;
+  background:#fafafa;
+}
+video{
+  width:100%;
+  max-height:360px;
+  background:#111;
+  border-radius:8px;
+  margin-top:15px;
+}
+.time-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-top:15px;
+}
+label{display:block;font-weight:bold;margin-bottom:5px}
+input[type=number]{
+  width:100%;
+  border:1px solid #bbb;
+}
+button{
+  border:0;
+  cursor:pointer;
+  width:100%;
+  margin-top:12px;
+  background:#176b45;
+  color:white;
+  font-weight:bold;
+}
+button:disabled{
+  background:#999;
+  cursor:not-allowed;
+}
+.secondary{background:#315d83}
+#status{
+  margin-top:15px;
+  padding:12px;
+  border-radius:8px;
+  background:#eef5f0;
+  overflow-wrap:anywhere;
+}
+#download{
+  display:none;
+  text-align:center;
+  background:#176b45;
+  color:white;
+  text-decoration:none;
+  padding:13px;
+  border-radius:8px;
+  margin-top:12px;
+}
+.note{
+  font-size:14px;
+  color:#555;
+}
+footer{
+  text-align:center;
+  padding:20px;
+  color:#666;
+}
+@media(max-width:480px){
+  .container{padding:10px}
+  .card{padding:15px}
+  header h1{font-size:22px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Video Cutter & Reel Maker</h1>
+  <p>لمبی ویڈیو سے اپنی پسند کا مختصر کلپ بنائیں</p>
+</header>
+
+<div class="container">
+
+  <div class="card">
+    <h2>1۔ اپنی ویڈیو منتخب کریں</h2>
+
+    <input type="file" id="videoFile" accept="video/*">
+
+    <video id="preview" controls playsinline style="display:none"></video>
+
+    <p id="videoInfo" class="note"></p>
+  </div>
+
+  <div class="card">
+    <h2>2۔ ویڈیو کا حصہ منتخب کریں</h2>
+
+    <div class="time-row">
+      <div>
+        <label for="startTime">آغاز کا وقت (سیکنڈ)</label>
+        <input type="number" id="startTime" min="0" step="0.1" value="0">
+      </div>
+
+      <div>
+        <label for="endTime">اختتام کا وقت (سیکنڈ)</label>
+        <input type="number" id="endTime" min="0" step="0.1" value="0">
+      </div>
+    </div>
+
+    <p class="note">
+      مثال: آغاز 30 اور اختتام 60 لکھیں تو 30 سیکنڈ کا کلپ تیار ہوگا۔
+    </p>
+
+    <button id="cutButton" disabled>ویڈیو کاٹیں</button>
+
+    <div id="status">پہلے ویڈیو منتخب کریں۔</div>
+
+    <a id="download" download="herbmed-clip.mp4">
+      تیار شدہ ویڈیو ڈاؤن لوڈ کریں
+    </a>
+
+    <video id="resultPreview" controls playsinline style="display:none"></video>
+  </div>
+
+  <div class="card">
+    <h2>استعمال کا طریقہ</h2>
+    <p>1۔ موبائل سے ویڈیو منتخب کریں۔</p>
+    <p>2۔ آغاز اور اختتام کا وقت سیکنڈ میں لکھیں۔</p>
+    <p>3۔ ویڈیو کاٹیں پر کلک کریں۔</p>
+    <p>4۔ تیار ہونے پر ڈاؤن لوڈ کریں۔</p>
+    <p class="note">
+      ویڈیو کی پروسیسنگ آپ کے براؤزر میں ہوتی ہے۔
+      بڑی ویڈیوز کے لیے زیادہ میموری اور وقت درکار ہو سکتا ہے۔
+    </p>
+  </div>
+
+</div>
+
+<footer>
+  HerbMed Tools
+</footer>
+
+<script type="module">
+import { FFmpeg } from
+  "https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/esm/index.js";
+
+import { toBlobURL } from
+  "https://cdn.jsdelivr.net/npm/@ffmpeg/util@0.12.1/dist/esm/index.js";
+
+const fileInput = document.getElementById("videoFile");
+const preview = document.getElementById("preview");
+const resultPreview = document.getElementById("resultPreview");
+const startInput = document.getElementById("startTime");
+const endInput = document.getElementById("endTime");
+const cutButton = document.getElementById("cutButton");
+const statusBox = document.getElementById("status");
+const videoInfo = document.getElementById("videoInfo");
+const downloadLink = document.getElementById("download");
+
+let selectedFile = null;
+let ffmpeg = null;
+let loading = false;
+let outputURL = null;
+
+function setStatus(message) {
+  statusBox.textContent = message;
+}
+
+fileInput.addEventListener("change", () => {
+  selectedFile = fileInput.files[0];
+
+  if (!selectedFile) return;
+
+  if (outputURL) {
+    URL.revokeObjectURL(outputURL);
+    outputURL = null;
+  }
+
+  downloadLink.style.display = "none";
+  resultPreview.style.display = "none";
+
+  preview.src = URL.createObjectURL(selectedFile);
+  preview.style.display = "block";
+
+  preview.onloadedmetadata = () => {
+    const duration = preview.duration;
+
+    endInput.value = duration.toFixed(1);
+    startInput.value = "0";
+
+    videoInfo.textContent =
+      "ویڈیو کا دورانیہ: " + duration.toFixed(1) +
+      " سیکنڈ | فائل سائز: " +
+      (selectedFile.size / (1024 * 1024)).toFixed(2) +
+      " MB";
+
+    cutButton.disabled = false;
+    setStatus("ویڈیو تیار ہے۔ اب مطلوبہ حصہ منتخب کریں۔");
+  };
+});
+
+async function loadFFmpeg() {
+  if (ffmpeg) return;
+
+  if (loading) {
+    throw new Error("لائبریری لوڈ ہو رہی ہے، انتظار کریں۔");
+  }
+
+  loading = true;
+  setStatus("ویڈیو ایڈیٹنگ لائبریری لوڈ ہو رہی ہے، انتظار کریں...");
+
+  try {
+    ffmpeg = new FFmpeg();
+
+    ffmpeg.on("log", ({ message }) => {
+      if (message) {
+        console.log(message);
+      }
+    });
+
+    const baseURL =
+      "https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/umd";
+
+    const coreURL = await toBlobURL(
+      `${baseURL}/ffmpeg-core.js`,
+      "text/javascript"
+    );
+
+    const wasmURL = await toBlobURL(
+      `${baseURL}/ffmpeg-core.wasm`,
+      "application/wasm"
+    );
+
+    await ffmpeg.load({
+      coreURL,
+      wasmURL
+    });
+
+  } finally {
+    loading = false;
+  }
+}
+
+cutButton.addEventListener("click", async () => {
+  if (!selectedFile) {
+    setStatus("براہ کرم پہلے ویڈیو منتخب کریں۔");
+    return;
+  }
+
+  const start = Number(startInput.value);
+  const end = Number(endInput.value);
+  const duration = preview.duration;
+
+  if (
+    !Number.isFinite(start) ||
+    !Number.isFinite(end) ||
+    start < 0 ||
+    end <= start ||
+    end > duration
+  ) {
+    setStatus("درست آغاز اور اختتام کا وقت درج کریں۔");
+    return;
+  }
+
+  cutButton.disabled = true;
+  downloadLink.style.display = "none";
+  resultPreview.style.display = "none";
+
+  try {
+    await loadFFmpeg();
+
+    setStatus("ویڈیو تیار کی جا رہی ہے۔ براہ کرم انتظار کریں...");
+
+    const inputName = "input-video";
+    const outputName = "herbmed-clip.mp4";
+
+    await ffmpeg.writeFile(
+      inputName,
+      new Uint8Array(await selectedFile.arrayBuffer())
+    );
+
+    const clipDuration = end - start;
+
+    await ffmpeg.exec([
+      "-ss", String(start),
+      "-i", inputName,
+      "-t", String(clipDuration),
+      "-c:v", "libx264",
+      "-preset", "ultrafast",
+      "-crf", "23",
+      "-c:a", "aac",
+      "-b:a", "128k",
+      "-movflags", "+faststart",
+      outputName
+    ]);
+
+    const data = await ffmpeg.readFile(outputName);
+
+    const blob = new Blob([data], {
+      type: "video/mp4"
+    });
+
+    if (outputURL) {
+      URL.revokeObjectURL(outputURL);
+    }
+
+    outputURL = URL.createObjectURL(blob);
+
+    downloadLink.href = outputURL;
+    downloadLink.style.display = "block";
+
+    resultPreview.src = outputURL;
+    resultPreview.style.display = "block";
+
+    setStatus("ویڈیو کامیابی سے تیار ہو گئی!");
+
+    await ffmpeg.deleteFile(inputName);
+    await ffmpeg.deleteFile(outputName);
+
+  } catch (error) {
+    console.error(error);
+
+    setStatus(
+      "ویڈیو تیار نہیں ہو سکی۔ انٹرنیٹ چیک کریں یا چھوٹی ویڈیو سے کوشش کریں۔"
+    );
+
+  } finally {
+    cutButton.disabled = false;
+  }
+});
+</script>
+
+</body>
+</html>
