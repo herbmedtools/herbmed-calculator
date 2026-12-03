@@ -1,0 +1,478 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Free online Image to PDF converter. Convert JPG, PNG and WebP images into PDF files directly in your browser.">
+<title>Image to PDF Converter - HerbMed Tools</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 15px;
+  font-family: Arial, sans-serif;
+  background: #f4f7fb;
+  color: #222;
+}
+
+.container {
+  max-width: 650px;
+  margin: 20px auto;
+  background: white;
+  padding: 22px;
+  border-radius: 14px;
+  box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+}
+
+h1 {
+  text-align: center;
+  color: #176b4d;
+  font-size: 25px;
+}
+
+.description {
+  text-align: center;
+  color: #555;
+  line-height: 1.6;
+}
+
+.upload-area {
+  border: 2px dashed #21936b;
+  border-radius: 12px;
+  padding: 25px 12px;
+  text-align: center;
+  margin: 20px 0;
+  background: #f5fffa;
+}
+
+.upload-area input {
+  width: 100%;
+  margin-top: 12px;
+}
+
+label {
+  display: block;
+  margin: 14px 0 6px;
+  font-weight: bold;
+}
+
+select, input[type="text"] {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 7px;
+  font-size: 16px;
+}
+
+button {
+  border: none;
+  border-radius: 7px;
+  padding: 12px 15px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.primary {
+  width: 100%;
+  background: #176b4d;
+  color: white;
+  margin-top: 20px;
+  font-weight: bold;
+}
+
+.secondary {
+  background: #e8f1ed;
+  color: #176b4d;
+}
+
+.remove {
+  background: #ffe9e9;
+  color: #b42318;
+}
+
+.image-list {
+  margin-top: 20px;
+}
+
+.image-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  margin-bottom: 10px;
+  border: 1px solid #ddd;
+  border-radius: 9px;
+}
+
+.image-item img {
+  width: 65px;
+  height: 65px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.image-info {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+
+.image-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.image-actions button {
+  padding: 7px 10px;
+}
+
+.status {
+  text-align: center;
+  margin-top: 15px;
+  color: #176b4d;
+  overflow-wrap: anywhere;
+}
+
+.note {
+  margin-top: 20px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #666;
+}
+
+footer {
+  text-align: center;
+  margin-top: 25px;
+  font-size: 13px;
+  color: #777;
+}
+
+@media (max-width: 400px) {
+  .container {
+    padding: 14px;
+  }
+
+  .image-item {
+    gap: 6px;
+  }
+
+  .image-item img {
+    width: 50px;
+    height: 50px;
+  }
+
+  .image-actions button {
+    padding: 6px;
+    font-size: 12px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Image to PDF Converter</h1>
+
+<p class="description">
+Convert your images into a PDF file quickly and easily.
+</p>
+
+<div class="upload-area">
+  <strong>Select Images from Your Device</strong>
+  <p>Choose JPG, PNG or WebP images</p>
+  <input type="file" id="imageInput"
+         accept="image/jpeg,image/png,image/webp"
+         multiple>
+</div>
+
+<div>
+  <label for="pageSize">PDF Page Size</label>
+  <select id="pageSize">
+    <option value="a4">A4 Page</option>
+    <option value="image">Fit to Image</option>
+  </select>
+</div>
+
+<div>
+  <label for="orientation">Page Orientation</label>
+  <select id="orientation">
+    <option value="auto">Automatic</option>
+    <option value="portrait">Portrait</option>
+    <option value="landscape">Landscape</option>
+  </select>
+</div>
+
+<div>
+  <label for="fileName">PDF File Name</label>
+  <input type="text" id="fileName" value="herbmed-document">
+</div>
+
+<div id="imageList" class="image-list"></div>
+
+<button id="convertBtn" class="primary" disabled>
+Create PDF
+</button>
+
+<p id="status" class="status" aria-live="polite"></p>
+
+<p class="note">
+Your images are processed in your browser. They are not uploaded to our server.
+For very large images, PDF creation may take some time.
+</p>
+
+<footer>
+HerbMed Tools
+</footer>
+
+</div>
+
+<!-- PDF library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script>
+const imageInput = document.getElementById("imageInput");
+const imageList = document.getElementById("imageList");
+const convertBtn = document.getElementById("convertBtn");
+const status = document.getElementById("status");
+
+let images = [];
+
+imageInput.addEventListener("change", function() {
+  const files = Array.from(this.files);
+
+  files.forEach(file => {
+    if (!file.type.startsWith("image/")) return;
+
+    images.push({
+      file: file,
+      url: URL.createObjectURL(file)
+    });
+  });
+
+  renderImages();
+  this.value = "";
+});
+
+function renderImages() {
+  imageList.innerHTML = "";
+
+  images.forEach((image, index) => {
+    const item = document.createElement("div");
+    item.className = "image-item";
+
+    const img = document.createElement("img");
+    img.src = image.url;
+    img.alt = "Selected image " + (index + 1);
+
+    const info = document.createElement("div");
+    info.className = "image-info";
+    info.textContent = (index + 1) + ". " + image.file.name;
+
+    const actions = document.createElement("div");
+    actions.className = "image-actions";
+
+    const upBtn = document.createElement("button");
+    upBtn.className = "secondary";
+    upBtn.textContent = "↑";
+    upBtn.title = "Move up";
+    upBtn.disabled = index === 0;
+    upBtn.onclick = () => moveImage(index, -1);
+
+    const downBtn = document.createElement("button");
+    downBtn.className = "secondary";
+    downBtn.textContent = "↓";
+    downBtn.title = "Move down";
+    downBtn.disabled = index === images.length - 1;
+    downBtn.onclick = () => moveImage(index, 1);
+
+    const removeBtn = document.createElement("button");
+    removeBtn.className = "remove";
+    removeBtn.textContent = "✕";
+    removeBtn.title = "Remove image";
+    removeBtn.onclick = () => removeImage(index);
+
+    actions.append(upBtn, downBtn, removeBtn);
+    item.append(img, info, actions);
+    imageList.appendChild(item);
+  });
+
+  convertBtn.disabled = images.length === 0;
+}
+
+function moveImage(index, direction) {
+  const newIndex = index + direction;
+
+  if (newIndex < 0 || newIndex >= images.length) return;
+
+  [images[index], images[newIndex]] =
+    [images[newIndex], images[index]];
+
+  renderImages();
+}
+
+function removeImage(index) {
+  URL.revokeObjectURL(images[index].url);
+  images.splice(index, 1);
+  renderImages();
+}
+
+function loadImage(url) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+
+    img.onload = () => resolve(img);
+    img.onerror = () => reject(new Error("Could not load image"));
+
+    img.src = url;
+  });
+}
+
+convertBtn.addEventListener("click", async function() {
+  if (images.length === 0) return;
+
+  if (!window.jspdf) {
+    status.textContent = "PDF library could not load. Please check your internet connection.";
+    return;
+  }
+
+  convertBtn.disabled = true;
+  status.textContent = "Creating PDF... Please wait.";
+
+  try {
+    const { jsPDF } = window.jspdf;
+
+    const pageSize = document.getElementById("pageSize").value;
+    const orientation = document.getElementById("orientation").value;
+
+    const pdf = new jsPDF({
+      orientation: orientation === "auto" ? "portrait" : orientation,
+      unit: "mm",
+      format: pageSize === "a4" ? "a4" : "a4"
+    });
+
+    for (let i = 0; i < images.length; i++) {
+      const img = await loadImage(images[i].url);
+
+      const imgWidth = img.naturalWidth;
+      const imgHeight = img.naturalHeight;
+
+      let pageWidth;
+      let pageHeight;
+
+      if (pageSize === "image") {
+        const ratio = imgWidth / imgHeight;
+
+        pageWidth = 210;
+        pageHeight = 210 / ratio;
+
+        if (pageHeight > 297) {
+          pageHeight = 297;
+          pageWidth = 297 * ratio;
+        }
+      } else {
+        pageWidth = 210;
+        pageHeight = 297;
+      }
+
+      let actualOrientation = orientation;
+
+      if (orientation === "auto") {
+        actualOrientation = imgWidth > imgHeight
+          ? "landscape"
+          : "portrait";
+      }
+
+      if (pageSize === "a4") {
+        pageWidth = actualOrientation === "landscape" ? 297 : 210;
+        pageHeight = actualOrientation === "landscape" ? 210 : 297;
+      }
+
+      if (i > 0) {
+        pdf.addPage(
+          [pageWidth, pageHeight],
+          actualOrientation
+        );
+      } else {
+        pdf.deletePage(1);
+
+        pdf.addPage(
+          [pageWidth, pageHeight],
+          actualOrientation
+        );
+      }
+
+      const margin = pageSize === "a4" ? 10 : 0;
+
+      const availableWidth = pageWidth - margin * 2;
+      const availableHeight = pageHeight - margin * 2;
+
+      const scale = Math.min(
+        availableWidth / imgWidth,
+        availableHeight / imgHeight
+      );
+
+      const finalWidth = imgWidth * scale;
+      const finalHeight = imgHeight * scale;
+
+      const x = (pageWidth - finalWidth) / 2;
+      const y = (pageHeight - finalHeight) / 2;
+
+      const canvas = document.createElement("canvas");
+      canvas.width = imgWidth;
+      canvas.height = imgHeight;
+
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0);
+
+      const imageData = canvas.toDataURL("image/jpeg", 0.92);
+
+      pdf.addImage(
+        imageData,
+        "JPEG",
+        x,
+        y,
+        finalWidth,
+        finalHeight
+      );
+
+      status.textContent =
+        "Processing image " + (i + 1) + " of " + images.length;
+    }
+
+    let fileName = document.getElementById("fileName").value.trim();
+
+    if (!fileName) {
+      fileName = "herbmed-document";
+    }
+
+    fileName = fileName.replace(/[\\/:*?"<>|]/g, "_");
+
+    pdf.save(fileName + ".pdf");
+
+    status.textContent = "PDF created successfully!";
+
+  } catch (error) {
+    console.error(error);
+    status.textContent = "Something went wrong. Please try again.";
+  }
+
+  convertBtn.disabled = images.length === 0;
+});
+</script>
+
+</body>
+</html>
