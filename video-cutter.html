@@ -357,11 +357,12 @@ cutButton.addEventListener("click", async () => {
     await ffmpeg.deleteFile(outputName);
 
   } catch (error) {
-    console.error(error);
+  console.error(error);
 
-    setStatus(
-      "ویڈیو تیار نہیں ہو سکی۔ انٹرنیٹ چیک کریں یا چھوٹی ویڈیو سے کوشش کریں۔"
-    );
+  setStatus(
+    "اصل خرابی: " +
+    (error.message || String(error))
+  );
 
   } finally {
     cutButton.disabled = false;
