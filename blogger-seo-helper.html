@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بلاگر SEO ہیلپر | HerbMed Tools</title>
+<meta name="description" content="بلاگر پوسٹ کے لیے تصویر کا فائل نام، alt text، پرمالنک، سرچ ڈسکرپشن اور لیبلز ایک ہی جگہ تیار کریں۔ مفت اردو ٹول۔">
+<link rel="canonical" href="https://herbmedtools.github.io/herbmed-calculator/blogger-seo-helper.html">
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WVX45KVJ');</script>
+<!-- End Google Tag Manager -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #eaf3ef;
+    --card: #ffffff;
+    --green: #12715a;
+    --green-dark: #0d4f40;
+    --ink: #1f2a2e;
+    --muted: #5f6f73;
+    --line: #d7e3df;
+    --warn: #b4531a;
+    --soft: #f4f9f7;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Noto Naskh Arabic", "Segoe UI", Tahoma, sans-serif;
+    line-height: 1.9;
+    padding: 16px;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; }
+  .panel {
+    background: var(--card);
+    border-radius: 22px;
+    padding: 22px 18px;
+    margin-bottom: 16px;
+  }
+  h1 { color: var(--green); font-size: 1.7rem; line-height: 1.6; margin: 0 0 4px; text-align: center; }
+  .sub { text-align: center; color: var(--muted); margin: 0 0 8px; }
+  h2 { color: var(--green-dark); font-size: 1.2rem; margin: 0 0 10px; line-height: 1.6; }
+  label { display: block; font-weight: 600; margin: 14px 0 4px; }
+  .hint { font-weight: 400; color: var(--muted); font-size: .9rem; }
+  input, select, textarea {
+    width: 100%;
+    font: inherit;
+    padding: 10px 12px;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    background: #fff;
+    color: var(--ink);
+  }
+  input:focus, select:focus, textarea:focus, button:focus-visible, a:focus-visible {
+    outline: 3px solid #9fd3c4;
+    outline-offset: 2px;
+  }
+  textarea { resize: vertical; min-height: 84px; }
+  .ltr { direction: ltr; text-align: left; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 520px) { .row2 { grid-template-columns: 1fr; } }
+
+  .out { border-top: 1px solid var(--line); padding: 12px 0; }
+  .out:first-child { border-top: 0; }
+  .out-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .out-name { font-weight: 700; color: var(--green-dark); }
+  .count { font-size: .85rem; color: var(--muted); }
+  .count.over { color: var(--warn); font-weight: 700; }
+  .val {
+    background: var(--soft);
+    border-radius: 10px;
+    padding: 8px 12px;
+    margin-top: 6px;
+    word-break: break-word;
+    white-space: pre-wrap;
+    min-height: 2.4em;
+  }
+  .val.empty { color: var(--muted); }
+  button.copy {
+    font: inherit;
+    background: var(--green);
+    color: #fff;
+    border: 0;
+    border-radius: 10px;
+    padding: 4px 16px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  button.copy:disabled { background: #a9c4bc; cursor: default; }
+  .note { color: var(--warn); font-size: .9rem; margin-top: 4px; }
+
+  ol, ul { padding-inline-start: 22px; margin: 6px 0; }
+  details { border-top: 1px solid var(--line); padding: 8px 0; }
+  summary { cursor: pointer; font-weight: 600; }
+  p { margin: 6px 0; }
+  footer { text-align: center; color: var(--muted); font-size: .9rem; padding: 6px 0 18px; }
+  footer a { color: var(--green-dark); }
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WVX45KVJ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap">
+
+  <div class="panel">
+    <h1>بلاگر SEO ہیلپر</h1>
+    <p class="sub">تصویر کا نام، alt text، پرمالنک، ڈسکرپشن اور لیبلز، سب ایک جگہ</p>
+
+    <label for="kw">انگلش مرکزی لفظ <span class="hint">(ضروری)</span></label>
+    <input id="kw" class="ltr" type="text" placeholder="Tongkat Ali" autocomplete="off">
+
+    <label for="sci">سائنسی نام <span class="hint">(اختیاری)</span></label>
+    <input id="sci" class="ltr" type="text" placeholder="Eurycoma longifolia" autocomplete="off">
+
+    <div class="row2">
+      <div>
+        <label for="type">پوسٹ کی قسم</label>
+        <select id="type">
+          <option value="research">ریسرچ جائزہ</option>
+          <option value="benefits">فوائد</option>
+          <option value="uses">استعمال اور ڈوز</option>
+          <option value="side-effects">نقصانات اور احتیاط</option>
+          <option value="guide">مکمل گائیڈ</option>
+        </select>
+      </div>
+      <div>
+        <label for="ext">تصویر کا فارمیٹ</label>
+        <select id="ext">
+          <option value="webp">webp</option>
+          <option value="jpg">jpg</option>
+          <option value="png">png</option>
+        </select>
+      </div>
+    </div>
+
+    <label for="img">تصویر میں کیا ہے <span class="hint">(انگلش میں)</span></label>
+    <input id="img" class="ltr" type="text" placeholder="tree, roots, root powder and capsules" autocomplete="off">
+
+    <label for="ur">اردو عنوان <span class="hint">(اختیاری)</span></label>
+    <input id="ur" type="text" placeholder="ٹونگیٹ علی: سائنسی ریسرچ کا جائزہ" autocomplete="off">
+
+    <label for="urimg">تصویر کی اردو تفصیل <span class="hint">(اختیاری)</span></label>
+    <input id="urimg" type="text" placeholder="ٹونگیٹ علی کا درخت، جڑیں اور کیپسول" autocomplete="off">
+
+    <label for="desc">سرچ ڈسکرپشن کا مسودہ <span class="hint">(خالی چھوڑیں تو خودکار بنے گا)</span></label>
+    <textarea id="desc" class="ltr" placeholder="Tongkat Ali research review: testosterone, stress, cortisol, dose and side effects explained."></textarea>
+
+    <label for="labels">لیبلز <span class="hint">(انگلش یا اردو کاما سے الگ کریں)</span></label>
+    <input id="labels" type="text" placeholder="ٹیسٹوسٹیرون، مردانہ صحت، جڑی بوٹیاں" autocomplete="off">
+  </div>
+
+  <div class="panel">
+    <h2>تیار نتیجہ</h2>
+    <div id="results"></div>
+  </div>
+
+  <div class="panel">
+    <h2>استعمال کا طریقہ</h2>
+    <ol>
+      <li>مرکزی لفظ اور باقی خانے بھریں۔ نتیجہ ساتھ ساتھ بنتا جائے گا۔</li>
+      <li>تصویر Blogger میں اپلوڈ کرنے سے پہلے اس کا نام "فائل کا نام" والا رکھ دیں۔</li>
+      <li>تصویر پر کلک کر کے Properties میں Title اور Alt text چسپاں کریں۔</li>
+      <li>پوسٹ سیٹنگز میں Custom Permalink، Search Description اور Labels بھریں۔</li>
+    </ol>
+    <p>لیبلز والے خانے میں اردو کاما "،" لکھ دیں تو ٹول اسے انگلش کاما "," میں بدل دیتا ہے۔ Blogger صرف انگلش کاما سے لیبل الگ کرتا ہے، اس لیے اردو کاما سے کئی لیبل جڑ کر ایک لمبا لیبل بن جاتے ہیں۔</p>
+  </div>
+
+  <div class="panel">
+    <h2>اکثر پوچھے گئے سوال</h2>
+    <details>
+      <summary>سرچ ڈسکرپشن کتنی لمبی ہونی چاہیے؟</summary>
+      <p>Blogger میں حد 150 حروف ہے۔ ٹول لمبائی کی گنتی دکھاتا ہے اور حد سے بڑھنے پر سرخ ہو جاتی ہے۔</p>
+    </details>
+    <details>
+      <summary>پرمالنک اردو میں کیوں نہیں بنتا؟</summary>
+      <p>پرمالنک کے لیے انگلش الفاظ اور درمیان میں ڈیش بہتر رہتے ہیں۔ اردو حروف URL میں لمبے اور ناقابلِ پڑھائی کوڈ بن جاتے ہیں۔</p>
+    </details>
+    <details>
+      <summary>Alt text کتنا لمبا ہو؟</summary>
+      <p>تقریباً 125 حروف تک۔ اس میں بتائیں کہ تصویر میں کیا نظر آ رہا ہے، اور مرکزی لفظ ایک بار ضرور لکھیں۔</p>
+    </details>
+  </div>
+
+  <footer>
+    <a href="index.html">سب ٹولز دیکھیں</a>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+
+  var TITLES = {
+    "research": "Scientific Research Review",
+    "benefits": "Benefits, Uses and Side Effects",
+    "uses": "Uses and Dosage Guide",
+    "side-effects": "Side Effects and Precautions",
+    "guide": "Complete Guide"
+  };
+  var DESCS = {
+    "research": "research review: benefits, dose and side effects explained.",
+    "benefits": "benefits, uses and side effects explained.",
+    "uses": "how it is used, usual dose and precautions explained.",
+    "side-effects": "side effects, precautions and who should avoid it.",
+    "guide": "a complete guide to benefits, dose and safety."
+  };
+
+  function slug(s) {
+    return s.toLowerCase()
+      .normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+  }
+  function esc(s) {
+    return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  function build() {
+    var kw = $("kw").value.trim();
+    var sci = $("sci").value.trim();
+    var type = $("type").value;
+    var ext = $("ext").value;
+    var img = $("img").value.trim();
+    var ur = $("ur").value.trim();
+    var urimg = $("urimg").value.trim();
+    var desc = $("desc").value.trim();
+    var rawLabels = $("labels").value;
+
+    var base = slug(kw + " " + sci);
+    var name = kw + (sci ? " (" + sci + ")" : "");
+
+    var out = [];
+
+    out.push({
+      key: "file", name: "تصویر کا فائل نام", dir: "ltr",
+      value: base ? base + "-" + type + "-image." + ext : ""
+    });
+
+    out.push({
+      key: "permalink", name: "کسٹم پرمالنک", dir: "ltr",
+      value: base ? base + "-" + type : "",
+      limit: 60
+    });
+
+    var alt = kw ? name + (img ? ": " + img : "") : "";
+    out.push({ key: "alt_en", name: "Alt text (انگلش)", dir: "ltr", value: alt, limit: 125 });
+
+    out.push({
+      key: "alt_ur", name: "Alt text (اردو)", dir: "rtl",
+      value: urimg || ur
+    });
+
+    out.push({
+      key: "title", name: "تصویر کا Title", dir: "ltr",
+      value: kw ? kw + ": " + TITLES[type] : ""
+    });
+
+    var d = desc || (kw ? name + " " + DESCS[type] : "");
+    out.push({ key: "desc", name: "سرچ ڈسکرپشن", dir: "ltr", value: d, limit: 150 });
+
+    var seen = {}, list = [];
+    var extra = [kw, sci];
+    rawLabels.split(/[,،]/).forEach(function (x) { extra.push(x); });
+    extra.forEach(function (x) {
+      x = x.trim();
+      if (x && !seen[x.toLowerCase()]) { seen[x.toLowerCase()] = 1; list.push(x); }
+    });
+    out.push({ key: "labels", name: "لیبلز (انگلش کاما کے ساتھ)", dir: "ltr", value: list.join(", ") });
+
+    return { out: out, base: base, kw: kw };
+  }
+
+  function render() {
+    var res = build();
+    var html = "";
+    res.out.forEach(function (o) {
+      var len = o.value.length;
+      var over = o.limit && len > o.limit;
+      var count = o.limit
+        ? '<span class="count' + (over ? " over" : "") + '">' + len + " / " + o.limit + "</span>"
+        : "";
+      html += '<div class="out">' +
+        '<div class="out-head"><span class="out-name">' + o.name + "</span>" +
+        '<span>' + count + ' <button class="copy" type="button" data-key="' + o.key + '"' +
+        (o.value ? "" : " disabled") + ">کاپی</button></span></div>" +
+        '<div class="val' + (o.value ? "" : " empty") + '" dir="' + o.dir + '">' +
+        (o.value ? esc(o.value) : "ابھی خالی ہے") + "</div>" +
+        (over ? '<div class="note">حد سے لمبا ہے، مختصر کر لیں۔</div>' : "") +
+        "</div>";
+    });
+    $("results").innerHTML = html;
+    window.__seoOut = res.out;
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy") ? resolve() : reject(); }
+      catch (e) { reject(e); }
+      document.body.removeChild(ta);
+    });
+  }
+
+  $("results").addEventListener("click", function (e) {
+    var btn = e.target.closest("button.copy");
+    if (!btn) return;
+    var item = (window.__seoOut || []).filter(function (o) { return o.key === btn.dataset.key; })[0];
+    if (!item || !item.value) return;
+    copyText(item.value).then(function () {
+      btn.textContent = "کاپی ہو گیا";
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: "copy_output", tool_name: "blogger_seo_helper", field: item.key });
+      setTimeout(function () { btn.textContent = "کاپی"; }, 1500);
+    }, function () {
+      btn.textContent = "کاپی نہ ہو سکا";
+    });
+  });
+
+  var used = false;
+  ["kw", "sci", "type", "ext", "img", "ur", "urimg", "desc", "labels"].forEach(function (id) {
+    $(id).addEventListener("input", function () {
+      render();
+      if (!used && $("kw").value.trim()) {
+        used = true;
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: "tool_used", tool_name: "blogger_seo_helper" });
+      }
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
