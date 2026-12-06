@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بلاگر ایس ای او سیٹنگ جنریٹر</title>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-WVX45KVJ');</script>
+  <!-- End Google Tag Manager -->
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #f1f5f9;
+      margin: 0;
+      padding: 16px;
+      color: #0f172a;
+    }
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 14px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    }
+    h1 {
+      font-size: 1.3rem;
+      margin: 0 0 14px;
+      color: #0f766e;
+    }
+    label {
+      display: block;
+      margin: 12px 0 6px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    input, textarea, select {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      background: #fff;
+    }
+    textarea {
+      min-height: 85px;
+    }
+    button {
+      margin-top: 14px;
+      padding: 11px 18px;
+      border: none;
+      border-radius: 8px;
+      background: #0f766e;
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .card-out {
+      margin-top: 16px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .out-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .copy-btn {
+      margin-top: 0;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      background: #1d4ed8;
+    }
+    .out-val {
+      direction: ltr;
+      text-align: left;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 10px 12px;
+      border-radius: 8px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-size: 0.9rem;
+    }
+    .out-val.rtl {
+      direction: rtl;
+      text-align: right;
+    }
+    .meta {
+      font-size: 0.82rem;
+      color: #475569;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WVX45KVJ"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <div class="wrap">
+    <h1>بلاگر ایس ای او سیٹنگ جنریٹر</h1>
+
+    <label for="postTitle">مضمون کا عنوان</label>
+    <input id="postTitle" type="text" placeholder="مثال: Mucuna Pruriens Benefits or میتھی دانہ کے فوائد" />
+
+    <label for="englishSlugText">انگریزی پرمالنک کے لیے الفاظ (اختیاری)</label>
+    <input id="englishSlugText" type="text" placeholder="مثال: fenugreek benefits uses and precautions" />
+
+    <label for="postSummary">مضمون کا خلاصہ یا ابتدائی سطریں</label>
+    <textarea id="postSummary" placeholder="مضمون کے اہم فوائد، استعمال یا موضوع کی مختصر تفصیل لکھیں..."></textarea>
+
+    <label for="labelsInput">لیبلز (کوما سے جدا کریں)</label>
+    <input id="labelsInput" type="text" placeholder="مثال: Herbal Science, Medicinal Herbs, Health" />
+
+    <label for="descLang">سرچ ڈسکرپشن کی زبان</label>
+    <select id="descLang">
+      <option value="ur">اردو</option>
+      <option value="en">انگریزی</option>
+    </select>
+
+    <button onclick="generateBloggerSEO()">ایس ای او سیٹنگ تیار کریں</button>
+
+    <div class="card-out">
+      <div class="out-head">
+        <span>سرچ ڈسکرپشن (Search Description)</span>
+        <button class="copy-btn" onclick="copyField('descOut')">کاپی</button>
+      </div>
+      <div id="descOut" class="out-val rtl"></div>
+      <div id="descLen" class="meta">حروف: 0 / 155</div>
+    </div>
+
+    <div class="card-out">
+      <div class="out-head">
+        <span>پرمالنک (Permalink Slug)</span>
+        <button class="copy-btn" onclick="copyField('slugOut')">کاپی</button>
+      </div>
+      <div id="slugOut" class="out-val"></div>
+    </div>
+
+    <div class="card-out">
+      <div class="out-head">
+        <span>لیبلز (Labels)</span>
+        <button class="copy-btn" onclick="copyField('labelsOut')">کاپی</button>
+      </div>
+      <div id="labelsOut" class="out-val rtl"></div>
+    </div>
+  </div>
+
+  <script>
+    function makeSlug(raw) {
+      const cleaned = raw
+        .toLowerCase()
+        .replace(/[^a-z0-9\s-]/g, " ")
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean)
+        .slice(0, 6)
+        .join("-");
+      return cleaned || "blog-post";
+    }
+
+    function generateBloggerSEO() {
+      const title = document.getElementById("postTitle").value.trim();
+      const slugSource = document.getElementById("englishSlugText").value.trim() || title;
+      const summary = document.getElementById("postSummary").value.trim();
+      const rawLabels = document.getElementById("labelsInput").value.trim();
+      const lang = document.getElementById("descLang").value;
+
+      const slug = makeSlug(slugSource);
+      const baseText = summary || title;
+
+      let desc = "";
+      if (lang === "ur") {
+        desc = `${title || "اس مضمون"} میں ${baseText} کے اہم پہلو، فوائد اور عملی معلومات سادہ انداز میں بیان کی گئی ہیں۔`;
+        if (desc.length > 155) desc = desc.slice(0, 152).trim() + "...";
+        document.getElementById("descOut").classList.add("rtl");
+      } else {
+        desc = `Learn about ${title || "this topic"}: ${baseText}. Explore key benefits, practical guidance, and essential details.`;
+        if (desc.length > 155) desc = desc.slice(0, 152).trim() + "...";
+        document.getElementById("descOut").classList.remove("rtl");
+      }
+
+      const labelsList = rawLabels
+        ? rawLabels.split(",").map(x => x.trim()).filter(Boolean)
+        : (title ? [title] : ["General"]);
+
+      document.getElementById("descOut").textContent = desc;
+      document.getElementById("descLen").textContent = `حروف: ${desc.length} / 155`;
+      document.getElementById("slugOut").textContent = slug;
+      document.getElementById("labelsOut").textContent = labelsList.join(", ");
+    }
+
+    function copyField(id) {
+      const text = document.getElementById(id).textContent.trim();
+      if (!text) return;
+      navigator.clipboard.writeText(text);
+    }
+  </script>
+</body>
+</html>
