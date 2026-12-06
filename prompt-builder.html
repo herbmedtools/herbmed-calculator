@@ -1,1 +1,182 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بلاگ اور فوٹو پرامپٹ جنریٹر</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #f1f5f9;
+      margin: 0;
+      padding: 16px;
+      color: #0f172a;
+    }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 14px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    }
+    h1 {
+      font-size: 1.3rem;
+      margin: 0 0 14px;
+      color: #0f766e;
+    }
+    label {
+      display: block;
+      margin: 12px 0 6px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    input, select, textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      background: #fff;
+    }
+    textarea {
+      min-height: 75px;
+    }
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+    button {
+      padding: 11px 18px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .btn-gen {
+      background: #0f766e;
+      color: #fff;
+      flex: 1;
+    }
+    .btn-copy {
+      background: #1d4ed8;
+      color: #fff;
+    }
+    pre {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 14px;
+      border-radius: 10px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      margin-top: 8px;
+    }
+    .status {
+      font-size: 0.85rem;
+      color: #15803d;
+      margin-top: 8px;
+      min-height: 20px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>بلاگ پوسٹ اور فوٹو پرامپٹ جنریٹر</h1>
 
+    <label for="topic">موضوع یا کلیدی لفظ</label>
+    <input id="topic" type="text" placeholder="مثال: میتھی دانہ کے فوائد یا سکن بیریئر کی بحالی" />
+
+    <label for="taskType">پرامپٹ کس کام کے لیے چاہیے؟</label>
+    <select id="taskType">
+      <option value="article">مکمل SEO بلاگ پوسٹ (ہیڈنگز، نکات اور خلاصہ)</option>
+      <option value="htmlArticle">بلاگر کے لیے تیار HTML مضمون</option>
+      <option value="seoPack">پوسٹ کے لیے میٹا ڈسکرپشن، پرمالنک اور FAQ پرامپٹ</option>
+      <option value="photo">اے آئی فوٹو پرامپٹ (انگریزی میں واضح تفصیل)</option>
+    </select>
+
+    <label for="language">تحریر کی زبان</label>
+    <select id="language">
+      <option value="اردو">اردو</option>
+      <option value="انگریزی">انگریزی</option>
+    </select>
+
+    <label for="notes">اضافی نکات یا شرائط (اختیاری)</label>
+    <textarea id="notes" placeholder="مثال: احتیاطی تدابیر شامل کریں، سادہ انداز رکھیں، یا 16:9 تصویر کی تفصیل دیں"></textarea>
+
+    <div class="btn-row">
+      <button class="btn-gen" onclick="makePrompt()">پرامپٹ بنائیں</button>
+      <button class="btn-copy" onclick="copyResult()">کاپی کریں</button>
+    </div>
+
+    <div id="statusMsg" class="status"></div>
+
+    <label for="resultBox">تیار شدہ پرامپٹ</label>
+    <pre id="resultBox"></pre>
+  </div>
+
+  <script>
+    function makePrompt() {
+      const topic = document.getElementById("topic").value.trim();
+      const taskType = document.getElementById("taskType").value;
+      const language = document.getElementById("language").value;
+      const notes = document.getElementById("notes").value.trim();
+      const statusEl = document.getElementById("statusMsg");
+
+      if (!topic) {
+        statusEl.style.color = "#b91c1c";
+        statusEl.textContent = "پہلے موضوع یا کلیدی لفظ لکھیں۔";
+        return;
+      }
+
+      statusEl.style.color = "#15803d";
+      let promptText = "";
+
+      if (taskType === "article") {
+        promptText =
+          `موضوع "${topic}" پر ${language} زبان میں ایک واضح، منظم اور معلوماتی بلاگ پوسٹ لکھیں۔ ` +
+          `اس میں پرکشش عنوان، ذیلی سرخیاں، ٹھوس نکات، عملی مشورے اور اختتامی خلاصہ شامل کریں۔`;
+      } else if (taskType === "htmlArticle") {
+        promptText =
+          `موضوع "${topic}" پر ${language} زبان میں بلاگر/ویب سائٹ کے لیے صاف HTML پوسٹ تیار کریں۔ ` +
+          `اس میں مناسب <h2>، <h3>، <p>، اور <ul>/<li> ٹیگز استعمال کریں تاکہ پوسٹ براہِ راست ایڈیٹر میں پیسٹ کی جا سکے۔`;
+      } else if (taskType === "seoPack") {
+        promptText =
+          `موضوع "${topic}" کے لیے ${language} میں ایس ای او مواد تیار کریں: ` +
+          `1) 50-60 حروف کا ٹائٹل، 2) 140-155 حروف کی میٹا ڈسکرپشن، 3) مختصر انگریزی پرمالنک، اور 4) 3 عام سوالات و جوابات (FAQ)۔`;
+      } else {
+        promptText =
+          `Write a clear, detailed AI image generation prompt in English for "${topic}". ` +
+          `Include subject placement, lighting, background, mood, and clean composition without watermarks or text.`;
+      }
+
+      if (notes) {
+        promptText += `\nاضافی ہدایات: ${notes}`;
+      }
+
+      document.getElementById("resultBox").textContent = promptText;
+      statusEl.textContent = "پرامپٹ تیار ہو گیا ہے۔";
+    }
+
+    function copyResult() {
+      const text = document.getElementById("resultBox").textContent.trim();
+      const statusEl = document.getElementById("statusMsg");
+      if (!text) {
+        statusEl.style.color = "#b91c1c";
+        statusEl.textContent = "کاپی کرنے کے لیے پہلے پرامپٹ بنائیں۔";
+        return;
+      }
+      navigator.clipboard.writeText(text).then(() => {
+        statusEl.style.color = "#15803d";
+        statusEl.textContent = "پرامپٹ کلپ بورڈ پر کاپی ہو گیا۔";
+      });
+    }
+  </script>
+</body>
+</html>
