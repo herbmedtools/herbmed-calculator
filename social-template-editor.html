@@ -1,232 +1,101 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#174b43">
-
 <title>Free Social Media Template Editor Online | HerbMed Tools</title>
 <meta name="description" content="Create free social media designs online with HerbMed Tools. Make Pinterest pins, Instagram posts, Facebook graphics, YouTube thumbnails and blog images. Add photos, text, colors and logos, then download PNG.">
 <meta name="robots" content="index, follow">
 <meta name="author" content="HerbMed Tools">
-<meta name="googlebot" content="index, follow">
-
 <link rel="canonical" href="https://herbmedtools.github.io/herbmed-calculator/social-template-editor.html">
-
 <meta property="og:type" content="website">
 <meta property="og:title" content="Free Social Media Template Editor | HerbMed Tools">
-<meta property="og:description" content="Create beautiful social media graphics with your own photos, titles, colors and logo. Download your designs as PNG.">
+<meta property="og:description" content="Create social media graphics with your own photos, titles, colors and logo. Download your designs as PNG.">
 <meta property="og:url" content="https://herbmedtools.github.io/herbmed-calculator/social-template-editor.html">
 <meta property="og:site_name" content="HerbMed Tools">
-
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Social Media Template Editor | HerbMed Tools">
 <meta name="twitter:description" content="Design Pinterest pins, Instagram posts, Facebook graphics and YouTube thumbnails online for free.">
 
-<!-- Google Analytics 4 -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-WPNJHY5J6T"></script>
+<!-- Google Analytics 4: replace G-XXXXXXXXXX with your own Measurement ID -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
 <script>
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
-gtag('config', 'G-WPNJHY5J6T');
+gtag('config', 'G-XXXXXXXXXX');
 </script>
 
-<!-- Google Structured Data -->
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "Social Media Template Editor",
-  "url": "https://herbmedtools.github.io/herbmed-calculator/social-template-editor.html",
-  "applicationCategory": "DesignApplication",
-  "operatingSystem": "Any",
-  "description": "A free online design tool for creating Pinterest pins, Instagram posts, Facebook graphics, YouTube thumbnails and blog images.",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  }
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"Social Media Template Editor",
+  "url":"https://herbmedtools.github.io/herbmed-calculator/social-template-editor.html",
+  "applicationCategory":"DesignApplication",
+  "operatingSystem":"Any",
+  "description":"A free online design tool for creating Pinterest pins, Instagram posts, Facebook graphics, YouTube thumbnails and blog images.",
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}
 }
 </script>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet">
+
 <style>
-:root{
---green:#174b43;
---pale:#eef5f1;
---ink:#20312c;
---line:#d9e4de;
---accent:#d9b875;
-}
+:root{--green:#174b43;--pale:#eef5f1;--ink:#20312c;--line:#d9e4de}
 *{box-sizing:border-box}
-body{
-margin:0;
-background:#f5f8f6;
-color:var(--ink);
-font:15px/1.6 system-ui,-apple-system,Segoe UI,Arial,sans-serif;
-}
-.top{
-background:var(--green);
-color:#fff;
-padding:20px 16px;
-text-align:center;
-}
-.top h1{font-size:24px;margin:0 0 4px}
-.top p{margin:0;color:#d9e9e2;font-size:14px}
-.wrap{
-max-width:1100px;
-margin:auto;
-padding:14px;
-display:grid;
-grid-template-columns:minmax(280px,370px) minmax(0,1fr);
-gap:16px;
-}
-.panel,.preview-panel,.instructions{
-background:#fff;
-border:1px solid var(--line);
-border-radius:14px;
-padding:16px;
-box-shadow:0 3px 12px #163d2d0a;
-}
-.panel h2,.preview-panel h2{
-font-size:18px;
-margin:0 0 14px;
-color:var(--green);
-}
-.field{margin:0 0 14px}
-.field label{
-display:block;
-font-size:14px;
-font-weight:650;
-margin-bottom:6px;
-}
-.field input[type=text],
-.field select,
-.field textarea{
-width:100%;
-border:1px solid #cbd9d1;
-border-radius:9px;
-padding:11px;
-font:inherit;
-background:#fff;
-color:var(--ink);
-}
-.field textarea{min-height:85px;resize:vertical}
+body{margin:0;background:#f5f8f6;color:var(--ink);font:15px/1.6 system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+.top{background:var(--green);color:#fff;padding:19px 16px;text-align:center}
+.top h1{font-size:23px;margin:0 0 4px}
+.top p{margin:0;color:#d9e9e2;font-size:13px}
+.wrap{max-width:1100px;margin:auto;padding:14px;display:grid;grid-template-columns:minmax(280px,370px) minmax(0,1fr);gap:16px}
+.panel,.preview-panel,.instructions{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 3px 12px #163d2d0a}
+.panel h2,.preview-panel h2{font-size:18px;margin:0 0 14px;color:var(--green)}
+.field{margin:0 0 13px}
+.field label{display:block;font-size:13px;font-weight:700;margin-bottom:5px}
+.field input[type=text],.field select,.field textarea{width:100%;border:1px solid #cbd9d1;border-radius:9px;padding:10px;font:inherit;background:#fff;color:var(--ink)}
+.field textarea{min-height:78px;resize:vertical}
 .field input[type=file]{width:100%;font-size:13px}
-.colors{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:9px;
-}
+.colors{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
 .colorbox{font-size:12px}
-.colorbox input{
-display:block;
-width:100%;
-height:40px;
-border:1px solid var(--line);
-border-radius:8px;
-padding:2px;
-background:#fff;
-}
-.hint{font-size:12px;color:#65766d;margin-top:5px}
+.colorbox input{display:block;width:100%;height:39px;border:1px solid var(--line);border-radius:8px;padding:2px;background:#fff}
+.hint{font-size:12px;color:#65766d;margin-top:4px}
 .btns{display:flex;gap:8px;flex-wrap:wrap}
-.btn{
-border:0;
-border-radius:9px;
-padding:12px 16px;
-font-size:14px;
-font-weight:700;
-cursor:pointer;
-}
+.btn{border:0;border-radius:9px;padding:12px 15px;font-weight:700;cursor:pointer}
 .primary{background:var(--green);color:#fff}
 .secondary{background:#e9f1ed;color:var(--green)}
-.btn:hover{opacity:.88}
 .preview-panel{min-width:0}
-.preview-head{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:10px;
-margin-bottom:10px;
-}
+.preview-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
 .size{font-size:12px;color:#61736a}
-.stage{
-background:repeating-conic-gradient(#e9eeeb 0% 25%,#f7f9f8 0% 50%) 50%/20px 20px;
-border-radius:12px;
-padding:12px;
-display:flex;
-justify-content:center;
-align-items:flex-start;
-min-height:250px;
-overflow:hidden;
-}
-.canvas-wrap{
-width:min(100%,540px);
-display:flex;
-justify-content:center;
-}
-.canvas-wrap canvas{
-display:block;
-width:100%;
-height:auto;
-max-height:72vh;
-object-fit:contain;
-box-shadow:0 5px 18px #0002;
-background:#fff;
-}
-.notice{
-background:#f0f7f3;
-border:1px solid #d8e9df;
-border-radius:9px;
-padding:11px;
-font-size:13px;
-margin-top:12px;
-}
-.instructions{
-max-width:1070px;
-margin:18px auto;
-padding:20px;
-line-height:1.8;
-}
+.stage{background:repeating-conic-gradient(#e9eeeb 0% 25%,#f7f9f8 0% 50%) 50%/20px 20px;border-radius:12px;padding:12px;display:flex;justify-content:center;align-items:flex-start;min-height:250px;overflow:hidden}
+.canvas-wrap{width:min(100%,540px);display:flex;justify-content:center}
+.canvas-wrap canvas{display:block;width:100%;height:auto;max-height:72vh;object-fit:contain;box-shadow:0 5px 18px #0002;background:#fff}
+.notice{background:#f0f7f3;border:1px solid #d8e9df;border-radius:9px;padding:10px;font-size:12px;margin-top:10px}
+.instructions{max-width:1070px;margin:18px auto;line-height:1.85}
 .instructions h2,.instructions h3{color:var(--green)}
 .instructions h2{font-size:21px}
-.instructions h3{font-size:17px;margin-top:20px}
-.instructions li{margin-bottom:7px}
-.instructions p{margin:8px 0}
-.footer{
-max-width:1100px;
-margin:0 auto;
-padding:15px 14px 25px;
-color:#6b7c73;
-font-size:13px;
-text-align:center;
-}
-@media(max-width:760px){
-.wrap{grid-template-columns:1fr;padding:10px}
-.preview-panel{order:-1}
-.canvas-wrap{width:min(100%,390px)}
-.canvas-wrap canvas{max-height:58vh}
-.top h1{font-size:21px}
-.instructions{margin:12px 10px;padding:16px}
-}
+.instructions h3{font-size:17px;margin-top:18px}
+.instructions li{margin-bottom:6px}
+.urdu{font-family:"Noto Nastaliq Urdu",serif;direction:rtl;text-align:right;line-height:2.1}
+.footer{max-width:1100px;margin:0 auto;padding:0 14px 22px;color:#6b7c73;font-size:12px;text-align:center}
+@media(max-width:760px){.wrap{grid-template-columns:1fr;padding:10px}.preview-panel{order:-1}.canvas-wrap{width:min(100%,390px)}.canvas-wrap canvas{max-height:58vh}.top h1{font-size:20px}.instructions{margin:12px 10px;padding:16px}}
 </style>
 </head>
-
 <body>
-
 <header class="top">
 <h1>Social Media Template Editor</h1>
 <p>HerbMed Tools · Create and download social media graphics</p>
 </header>
 
 <main class="wrap">
-
 <section class="panel">
 <h2>Customize Your Design</h2>
 
 <div class="field">
-<label for="format">Choose a Template Size</label>
+<label for="format">1. Choose Design Size</label>
 <select id="format">
 <option value="pin">Pinterest Pin — 1000 × 1500</option>
 <option value="insta">Instagram Post — 1080 × 1080</option>
@@ -237,43 +106,62 @@ text-align:center;
 </div>
 
 <div class="field">
-<label for="photo">Upload Main Photo</label>
-<input id="photo" type="file" accept="image/*">
-<div class="hint">Choose a photo from your phone. It stays on your device.</div>
+<label for="template">2. Choose a Design Template (10 styles)</label>
+<select id="template">
+<option value="classic">1. Classic</option>
+<option value="minimal">2. Minimal</option>
+<option value="botanical">3. Botanical</option>
+<option value="elegant">4. Elegant</option>
+<option value="modern">5. Modern</option>
+<option value="bold">6. Bold</option>
+<option value="soft">7. Soft</option>
+<option value="editorial">8. Editorial</option>
+<option value="frame">9. Framed</option>
+<option value="gradient">10. Gradient Footer</option>
+</select>
 </div>
 
 <div class="field">
-<label for="title">Main Title</label>
+<label for="language">3. Text Language / Direction</label>
+<select id="language">
+<option value="en">English — Left to Right</option>
+<option value="ur">اردو — دائیں سے بائیں</option>
+</select>
+<div class="hint">Urdu titles use Noto Nastaliq Urdu when the font is available online.</div>
+</div>
+
+<div class="field">
+<label for="photo">4. Upload Main Photo</label>
+<input id="photo" type="file" accept="image/*">
+<div class="hint">Choose a photo from your phone. It is processed in your browser.</div>
+</div>
+
+<div class="field">
+<label for="title">5. Main Title</label>
 <textarea id="title" maxlength="110">Discover the Beauty of Healthy Skin</textarea>
 </div>
 
 <div class="field">
-<label for="subtitle">Small Description (Optional)</label>
+<label for="subtitle">6. Small Description (Optional)</label>
 <input id="subtitle" type="text" maxlength="100" value="Simple tips • Skin science • Healthy routines">
 </div>
 
 <div class="field">
-<label for="logo">Upload Your Logo (Optional)</label>
+<label for="logo">7. Upload Your Logo (Optional)</label>
 <input id="logo" type="file" accept="image/*">
 </div>
 
 <div class="field">
-<label>Design Colors</label>
+<label>8. Design Colors</label>
 <div class="colors">
-<div class="colorbox">Background
-<input id="bg" type="color" value="#174b43">
-</div>
-<div class="colorbox">Accent
-<input id="accent" type="color" value="#d9b875">
-</div>
-<div class="colorbox">Text
-<input id="fg" type="color" value="#ffffff">
-</div>
+<div class="colorbox">Background<input id="bg" type="color" value="#174b43"></div>
+<div class="colorbox">Accent<input id="accent" type="color" value="#d9b875"></div>
+<div class="colorbox">Text<input id="fg" type="color" value="#ffffff"></div>
 </div>
 </div>
 
 <div class="field">
-<label for="brand">Brand / Website Name</label>
+<label for="brand">9. Brand / Website Name</label>
 <input id="brand" type="text" maxlength="45" value="HerbMedGlow">
 </div>
 
@@ -281,11 +169,7 @@ text-align:center;
 <button type="button" class="btn primary" id="download">Download PNG</button>
 <button type="button" class="btn secondary" id="reset">Reset Design</button>
 </div>
-
-<div class="notice">
-<strong>Tip:</strong> Use a clear photo and a short title. Your preview updates automatically as you edit.
-</div>
-
+<div class="notice"><strong>Tip:</strong> Use a clear photo and a short title. The preview updates as you edit.</div>
 </section>
 
 <section class="preview-panel">
@@ -295,42 +179,33 @@ text-align:center;
 </div>
 <div class="stage">
 <div class="canvas-wrap">
-<canvas id="art" width="1000" height="1500" aria-label="Your social media design preview"></canvas>
+<canvas id="art" width="1000" height="1500" aria-label="Your design preview"></canvas>
 </div>
 </div>
 </section>
-
 </main>
 
-<!-- Instructions and SEO Content -->
 <section class="instructions">
-
 <h2>How to Use Social Media Template Editor</h2>
-
-<p>Create professional social media graphics online for free. No complicated design software is required.</p>
-
+<p>Create professional social media graphics online for free. Choose one of ten layouts, add your own photo and text, customize colors and download your design as a PNG image.</p>
 <h3>Step-by-Step Instructions</h3>
-
 <ol>
-<li><strong>Choose Template Size:</strong> Select Pinterest, Instagram, Facebook, YouTube or Blog Image.</li>
-<li><strong>Upload Main Photo:</strong> Select a picture from your mobile or computer.</li>
-<li><strong>Add Main Title:</strong> Write your design heading.</li>
-<li><strong>Add Description:</strong> Enter a short supporting message.</li>
-<li><strong>Upload Logo:</strong> Add your website or business logo (optional).</li>
-<li><strong>Choose Colors:</strong> Customize background, accent and text colors.</li>
-<li><strong>Enter Brand Name:</strong> Add your website or business name.</li>
-<li><strong>Check Live Preview:</strong> Review your design before downloading.</li>
-<li><strong>Download PNG:</strong> Click Download PNG to save your finished design.</li>
+<li><b>Choose Design Size:</b> Select Pinterest, Instagram, Facebook, YouTube or Blog Image.</li>
+<li><b>Choose a Template:</b> Select one of ten different design styles.</li>
+<li><b>Select Language:</b> Choose English or Urdu text direction.</li>
+<li><b>Upload Main Photo:</b> Select a picture from your mobile or computer.</li>
+<li><b>Add Main Title:</b> Write your design heading.</li>
+<li><b>Add Description:</b> Enter a short supporting message.</li>
+<li><b>Upload Logo:</b> Add your website or business logo (optional).</li>
+<li><b>Choose Colors:</b> Customize background, accent and text colors.</li>
+<li><b>Enter Brand Name:</b> Add your website or business name.</li>
+<li><b>Download PNG:</b> Save your finished design to your device.</li>
 </ol>
 
-<h3>ٹول استعمال کرنے کا آسان طریقہ</h3>
-
-<p dir="rtl" lang="ur">
-سب سے پہلے ڈیزائن کا سائز منتخب کریں۔ پھر اپنے موبائل سے تصویر اور لوگو اپلوڈ کریں۔ عنوان، تفصیل، رنگ اور ویب سائٹ کا نام تبدیل کریں۔ آخر میں Download PNG پر کلک کرکے اپنی تیار شدہ تصویر محفوظ کر لیں۔
-</p>
+<h3 class="urdu" lang="ur">ٹول استعمال کرنے کا آسان طریقہ</h3>
+<p class="urdu" lang="ur">سب سے پہلے ڈیزائن کا سائز اور اپنی پسند کا ٹیمپلیٹ منتخب کریں۔ اردو یا انگریزی زبان منتخب کریں، پھر تصویر اور لوگو اپلوڈ کریں۔ عنوان، تفصیل اور رنگ تبدیل کریں۔ آخر میں Download PNG پر کلک کرکے اپنی تیار شدہ تصویر محفوظ کر لیں۔</p>
 
 <h3>Available Template Sizes</h3>
-
 <ul>
 <li>Pinterest Pin: 1000 × 1500 pixels</li>
 <li>Instagram Post: 1080 × 1080 pixels</li>
@@ -339,40 +214,15 @@ text-align:center;
 <li>Blog Featured Image: 1200 × 675 pixels</li>
 </ul>
 
-<h3>Why Use HerbMed Tools?</h3>
-
-<p>
-HerbMed Tools provides simple and free online tools for everyday digital tasks. Create social media posts, Pinterest pins, blog images and YouTube thumbnails using your own pictures, text and brand logo.
-</p>
-
 <h3>Privacy Notice</h3>
-
-<p>
-Your uploaded photos and logos are processed locally in your browser. They are not uploaded to our server. Your images remain on your device while you use this tool.
-</p>
+<p>Your uploaded photos and logos are processed locally in your browser. They are not uploaded to our server.</p>
 
 <h3>Frequently Asked Questions</h3>
-
-<p><strong>Is this Social Media Template Editor free?</strong><br>
-Yes. You can use this tool free of charge.</p>
-
-<p><strong>Can I use this tool on my mobile phone?</strong><br>
-Yes. The tool is designed to work on mobile phones, tablets and computers.</p>
-
-<p><strong>Can I add my own logo?</strong><br>
-Yes. You can upload your website or business logo.</p>
-
-<p><strong>Can I download my design?</strong><br>
-Yes. You can download your finished design as a PNG image.</p>
-
-<p><strong>Are my uploaded photos sent to a server?</strong><br>
-No. Your photos are processed directly in your browser.</p>
-
-<p dir="rtl" lang="ur">
-<strong>HerbMed Tools کا مقصد:</strong>
-آسان، مفت اور مفید آن لائن ٹولز ہر صارف تک پہنچانا۔
-</p>
-
+<p><b>Is this tool free?</b><br>Yes. HerbMed Tools provides this editor free of charge.</p>
+<p><b>Can I use it on a mobile phone?</b><br>Yes. It works on mobile phones, tablets and computers.</p>
+<p><b>Can I add my own logo?</b><br>Yes. You can upload your website or business logo.</p>
+<p><b>Can I download my design?</b><br>Yes. Your finished design can be downloaded as a PNG image.</p>
+<p class="urdu" lang="ur"><b>کیا میری تصاویر سرور پر اپلوڈ ہوتی ہیں؟</b><br>نہیں، تصاویر آپ کے براؤزر میں ہی پروسیس ہوتی ہیں۔</p>
 </section>
 
 <footer class="footer">
@@ -383,229 +233,166 @@ No. Your photos are processed directly in your browser.</p>
 <script>
 (()=>{
 'use strict';
+const $=id=>document.getElementById(id);
+const canvas=$('art');
+const ctx=canvas.getContext('2d');
+const sizes={pin:[1000,1500],insta:[1080,1080],facebook:[1200,1200],youtube:[1280,720],blog:[1200,675]};
+let photo=null,logo=null;
 
-const $ = id => document.getElementById(id);
-const canvas = $('art');
-const ctx = canvas.getContext('2d');
-
-const sizes = {
-pin:[1000,1500],
-insta:[1080,1080],
-facebook:[1200,1200],
-youtube:[1280,720],
-blog:[1200,675]
-};
-
-let photo = null;
-let logo = null;
-
-function loadFile(file, callback){
-if(!file) return;
-
-if(!file.type.startsWith('image/')){
-alert('Please select a valid image file.');
-return;
+function loadFile(file,callback){
+ if(!file)return;
+ if(!file.type.startsWith('image/')){alert('Please select a valid image file.');return;}
+ const url=URL.createObjectURL(file),img=new Image();
+ img.onload=()=>{callback(img);URL.revokeObjectURL(url);draw();};
+ img.onerror=()=>{URL.revokeObjectURL(url);alert('This image could not be opened. Please try another image.');};
+ img.src=url;
 }
-
-const url = URL.createObjectURL(file);
-const img = new Image();
-
-img.onload = ()=>{
-callback(img);
-URL.revokeObjectURL(url);
-draw();
-};
-
-img.onerror = ()=>{
-URL.revokeObjectURL(url);
-alert('This image could not be opened. Please try another image.');
-};
-
-img.src = url;
-}
-
 function cover(img,x,y,w,h){
-const r = Math.max(w/img.width,h/img.height);
-const sw = w/r;
-const sh = h/r;
-const sx = (img.width-sw)/2;
-const sy = (img.height-sh)/2;
-ctx.drawImage(img,sx,sy,sw,sh,x,y,w,h);
+ const r=Math.max(w/img.width,h/img.height),sw=w/r,sh=h/r;
+ ctx.drawImage(img,(img.width-sw)/2,(img.height-sh)/2,sw,sh,x,y,w,h);
 }
-
-function wrapText(text,maxWidth,fontSize){
-ctx.font = `700 ${fontSize}px Arial, sans-serif`;
-const words = text.trim().split(/\s+/);
-const lines = [];
-let line = '';
-
-for(const word of words){
-const test = line ? line+' '+word : word;
-
-if(ctx.measureText(test).width > maxWidth && line){
-lines.push(line);
-line = word;
-}else{
-line = test;
+function getFont(size,bold){
+ const ur=$('language').value==='ur';
+ return `${bold?'700':'400'} ${size}px ${ur?'"Noto Nastaliq Urdu",serif':'Arial,sans-serif'}`;
 }
+function wrapText(text,maxWidth,font){
+ ctx.font=font;
+ const words=text.trim().split(/\s+/),lines=[];
+ let line='';
+ for(const word of words){
+  const test=line?line+' '+word:word;
+  if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=word;}
+  else line=test;
+ }
+ if(line)lines.push(line);
+ return lines;
 }
-
-if(line) lines.push(line);
-return lines;
-}
-
 function draw(){
-const [w,h] = sizes[$('format').value];
+ const [w,h]=sizes[$('format').value];
+ canvas.width=w;canvas.height=h;
+ $('dimensions').textContent=`${w} × ${h} px`;
+ const ur=$('language').value==='ur';
+ const style=$('template').value;
+ const bg=$('bg').value,accent=$('accent').value,fg=$('fg').value;
+ const wide=w/h>1.4;
+ const photoH=photo?(wide?h*.78:h*.70):h*.56;
+ ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
 
-canvas.width = w;
-canvas.height = h;
+ if(photo){
+  cover(photo,0,0,w,photoH);
+  const shade=ctx.createLinearGradient(0,0,0,photoH);
+  shade.addColorStop(0,'rgba(0,0,0,.02)');
+  shade.addColorStop(1,'rgba(0,0,0,.38)');
+  ctx.fillStyle=shade;ctx.fillRect(0,0,w,photoH);
+ }else{
+  ctx.fillStyle='#ffffff18';ctx.fillRect(w*.12,h*.12,w*.76,h*.36);
+  ctx.strokeStyle=accent;ctx.lineWidth=Math.max(3,w*.004);
+  ctx.strokeRect(w*.12,h*.12,w*.76,h*.36);
+  ctx.fillStyle=fg;ctx.textAlign='center';ctx.direction='ltr';
+  ctx.font=`600 ${Math.round(w*.045)}px Arial`;
+  ctx.fillText('YOUR PHOTO',w/2,h*.31);
+  ctx.font=`${Math.round(w*.023)}px Arial`;
+  ctx.fillText('Upload an image to personalize this design',w/2,h*.36);
+ }
 
-$('dimensions').textContent = `${w} × ${h} px`;
+ const pad=w*.09;
+ const isMinimal=style==='minimal';
+ const isBold=style==='bold';
+ const isFrame=style==='frame';
+ const isEditorial=style==='editorial';
+ const isBotanical=style==='botanical';
+ const divider=style==='minimal'?Math.max(4,h*.006):Math.max(8,h*.012);
+ ctx.fillStyle=accent;
+ if(style==='gradient'){
+  const gr=ctx.createLinearGradient(0,photoH,w,h);
+  gr.addColorStop(0,bg);gr.addColorStop(1,accent);
+  ctx.fillStyle=gr;ctx.fillRect(0,photoH,w,h-photoH);
+ }else{
+  ctx.fillRect(0,photoH,w,divider);
+ }
+ if(isFrame){
+  ctx.strokeStyle=accent;ctx.lineWidth=Math.max(5,w*.008);
+  ctx.strokeRect(pad*.45,pad*.45,w-pad*.9,h-pad*.9);
+ }
+ if(isBotanical){
+  ctx.font=`${Math.round(w*.06)}px Arial`;
+  ctx.textAlign='left';ctx.direction='ltr';ctx.fillStyle=accent;
+  ctx.fillText('✦',pad,h*.84);
+ }
 
-ctx.fillStyle = $('bg').value;
-ctx.fillRect(0,0,w,h);
+ const title=$('title').value||'Your title goes here';
+ const maxLines=wide?3:5;
+ let titleSize=Math.round(w*(isBold?.078:isMinimal?.060:.070));
+ let font=getFont(titleSize,true);
+ let lines=wrapText(title,w-pad*2,font);
+ while(lines.length>maxLines&&titleSize>w*.032){
+  titleSize-=2;font=getFont(titleSize,true);
+  lines=wrapText(title,w-pad*2,font);
+ }
+ ctx.fillStyle=fg;
+ ctx.direction=ur?'rtl':'ltr';
+ ctx.textAlign=ur?'right':(isEditorial?'center':'left');
+ ctx.textBaseline='top';
+ ctx.font=font;
+ let ty=photoH+h*(isMinimal?.045:.065);
+ const lineH=titleSize*(ur?1.85:1.18);
+ const tx=ur?w-pad:((isEditorial)?w/2:pad);
+ lines.slice(0,maxLines).forEach(line=>{
+  ctx.fillText(line,tx,ty,w-pad*2);
+  ty+=lineH;
+ });
 
-const isWide = w/h > 1.4;
-const photoH = photo ? (isWide ? h*.72 : h*.60) : h*.56;
-
-if(photo){
-cover(photo,0,0,w,photoH);
-
-const gradient = ctx.createLinearGradient(0,0,0,photoH);
-gradient.addColorStop(0,'rgba(0,0,0,.04)');
-gradient.addColorStop(1,'rgba(0,0,0,.58)');
-
-ctx.fillStyle = gradient;
-ctx.fillRect(0,0,w,photoH);
-
-}else{
-ctx.fillStyle = '#ffffff12';
-ctx.fillRect(w*.12,h*.12,w*.76,h*.36);
-
-ctx.strokeStyle = $('accent').value;
-ctx.lineWidth = Math.max(3,w*.004);
-ctx.strokeRect(w*.12,h*.12,w*.76,h*.36);
-
-ctx.fillStyle = $('fg').value;
-ctx.textAlign = 'center';
-ctx.font = `600 ${Math.round(w*.045)}px Arial`;
-ctx.fillText('YOUR PHOTO',w/2,h*.31);
-
-ctx.font = `${Math.round(w*.023)}px Arial`;
-ctx.fillText('Upload an image to personalize this design',w/2,h*.36);
+ const sub=$('subtitle').value.trim();
+ if(sub){
+  ctx.globalAlpha=.92;
+  ctx.font=getFont(Math.round(w*.026),false);
+  ctx.fillText(sub,tx,Math.min(h*.875,ty+h*.025),w-pad*2);
+  ctx.globalAlpha=1;
+ }
+ const brand=$('brand').value.trim();
+ ctx.fillStyle=accent;
+ ctx.fillRect(pad,h*.91,w-pad*2,Math.max(3,h*.003));
+ ctx.fillStyle=fg;ctx.font=`700 ${Math.round(w*.032)}px Arial`;
+ ctx.direction='ltr';ctx.textAlign='left';ctx.textBaseline='middle';
+ ctx.fillText(brand,pad,h*.95,w*.62);
+ if(logo){
+  const maxH=h*.07,maxW=w*.2;
+  const r=Math.min(maxW/logo.width,maxH/logo.height);
+  const lw=logo.width*r,lh=logo.height*r;
+  ctx.drawImage(logo,w-pad-lw,h*.95-lh/2,lw,lh);
+ }
 }
-
-// Accent divider
-ctx.fillStyle = $('accent').value;
-ctx.fillRect(0,photoH,w,Math.max(9,h*.012));
-
-const pad = w*.09;
-const title = $('title').value || 'Your title goes here';
-
-let titleSize = Math.round(w*(isWide ? .066 : .073));
-let lines = wrapText(title,w-pad*2,titleSize);
-
-while(lines.length > (isWide ? 3 : 5) && titleSize > w*.035){
-titleSize -= 3;
-lines = wrapText(title,w-pad*2,titleSize);
-}
-
-ctx.fillStyle = $('fg').value;
-ctx.textAlign = 'left';
-ctx.textBaseline = 'top';
-ctx.font = `700 ${titleSize}px Arial, sans-serif`;
-
-let ty = photoH+h*.075;
-const lineH = titleSize*1.18;
-
-lines.slice(0,isWide ? 3 : 5).forEach(line=>{
-ctx.fillText(line,pad,ty,w-pad*2);
-ty += lineH;
-});
-
-// Subtitle
-const sub = $('subtitle').value.trim();
-
-if(sub){
-ctx.globalAlpha = .9;
-ctx.font = `${Math.round(w*.027)}px Arial`;
-ctx.fillText(sub,pad,Math.min(h*.88,ty+h*.025),w-pad*2);
-ctx.globalAlpha = 1;
-}
-
-// Brand footer
-const brand = $('brand').value.trim();
-
-ctx.fillStyle = $('accent').value;
-ctx.fillRect(pad,h*.91,w-pad*2,Math.max(3,h*.003));
-
-ctx.fillStyle = $('fg').value;
-ctx.font = `700 ${Math.round(w*.032)}px Arial`;
-ctx.textBaseline = 'middle';
-ctx.fillText(brand,pad,h*.95,w*.62);
-
-if(logo){
-const maxH = h*.07;
-const maxW = w*.2;
-const r = Math.min(maxW/logo.width,maxH/logo.height);
-const lw = logo.width*r;
-const lh = logo.height*r;
-
-ctx.drawImage(logo,w-pad-lw,h*.95-lh/2,lw,lh);
-}
-}
-
-// Live preview updates
 $('format').addEventListener('change',draw);
-
-['title','subtitle','brand','bg','accent','fg'].forEach(id=>{
-$(id).addEventListener('input',draw);
+$('template').addEventListener('change',draw);
+$('language').addEventListener('change',()=>{
+ const ur=$('language').value==='ur';
+ $('title').value=ur?'صحت مند جلد کی خوبصورتی دریافت کریں':'Discover the Beauty of Healthy Skin';
+ $('subtitle').value=ur?'جلد کی دیکھ بھال • سائنسی معلومات • صحت مند معمولات':'Simple tips • Skin science • Healthy routines';
+ draw();
 });
-
-$('photo').addEventListener('change',e=>{
-loadFile(e.target.files[0],img=>photo=img);
-});
-
-$('logo').addEventListener('change',e=>{
-loadFile(e.target.files[0],img=>logo=img);
-});
-
-// Download PNG
+['title','subtitle','brand','bg','accent','fg'].forEach(id=>$(id).addEventListener('input',draw));
+$('photo').addEventListener('change',e=>loadFile(e.target.files[0],img=>photo=img));
+$('logo').addEventListener('change',e=>loadFile(e.target.files[0],img=>logo=img));
 $('download').addEventListener('click',()=>{
-try{
-const a = document.createElement('a');
-a.download = 'herbmed-social-design.png';
-a.href = canvas.toDataURL('image/png');
-a.click();
-}catch(e){
-alert('Download failed. Please try again or use a different image.');
-}
+ try{
+  const a=document.createElement('a');
+  a.download='herbmed-social-design.png';
+  a.href=canvas.toDataURL('image/png');
+  a.click();
+ }catch(e){alert('Download failed. Please try again or use a different image.');}
 });
-
-// Reset design
 $('reset').addEventListener('click',()=>{
-$('format').value = 'pin';
-$('photo').value = '';
-$('logo').value = '';
-
-$('title').value = 'Discover the Beauty of Healthy Skin';
-$('subtitle').value = 'Simple tips • Skin science • Healthy routines';
-$('brand').value = 'HerbMedGlow';
-
-$('bg').value = '#174b43';
-$('accent').value = '#d9b875';
-$('fg').value = '#ffffff';
-
-photo = null;
-logo = null;
-
-draw();
+ $('format').value='pin';$('template').value='classic';$('language').value='en';
+ $('photo').value='';$('logo').value='';
+ $('title').value='Discover the Beauty of Healthy Skin';
+ $('subtitle').value='Simple tips • Skin science • Healthy routines';
+ $('brand').value='HerbMedGlow';
+ $('bg').value='#174b43';$('accent').value='#d9b875';$('fg').value='#ffffff';
+ photo=null;logo=null;draw();
 });
-
+if(document.fonts&&document.fonts.ready){document.fonts.ready.then(draw);}
 draw();
-
 })();
 </script>
-
 </body>
 </html>
