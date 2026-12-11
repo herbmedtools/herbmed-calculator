@@ -1,88 +1,65 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
   <url>
     <loc>https://herbmedtools.github.io/herbmed-calculator/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
-
   <url>
     <loc>https://herbmedtools.github.io/herbmed-calculator/calculator.html</loc>
     <lastmod>2026-11-22</lastmod>
   </url>
-
   <url>
     <loc>https://herbmedtools.github.io/herbmed-calculator/percentage.html</loc>
     <lastmod>2026-11-22</lastmod>
   </url>
-
   <url>
     <loc>https://herbmedtools.github.io/herbmed-calculator/image-compressor.html</loc>
     <lastmod>2026-11-22</lastmod>
   </url>
-
   <url>
     <loc>https://herbmedtools.github.io/herbmed-calculator/image-cropper.html</loc>
     <lastmod>2026-11-22</lastmod>
   </url>
-  
-<url>
-  <loc>https://herbmedtools.github.io/herbmed-calculator/blogger-seo-writer.html</loc>
-  <lastmod>2026-12-06</lastmod>
-  <changefreq>monthly</changefreq>
-  <priority>0.8</priority>
-</url>
-
   <url>
     <loc>https://herbmedtools.github.io/herbmed-calculator/image-resizer.html</loc>
     <lastmod>2026-11-22</lastmod>
   </url>
-
   <url>
     <loc>https://herbmedtools.github.io/herbmed-calculator/image-studio.html</loc>
     <lastmod>2026-11-22</lastmod>
   </url>
-
   <url>
     <loc>https://herbmedtools.github.io/herbmed-calculator/tasbeeh-counter.html</loc>
     <lastmod>2026-11-23</lastmod>
   </url>
-
   <url>
     <loc>https://herbmedtools.github.io/herbmed-calculator/stopwatch.html</loc>
     <lastmod>2026-11-23</lastmod>
   </url>
-
   <url>
     <loc>https://herbmedtools.github.io/herbmed-calculator/skin-type-finder.html</loc>
     <lastmod>2026-11-23</lastmod>
   </url>
-
   <url>
     <loc>https://herbmedtools.github.io/herbmed-calculator/due-date-calculator.html</loc>
     <lastmod>2026-11-23</lastmod>
   </url>
-
   <url>
     <loc>https://herbmedtools.github.io/herbmed-calculator/whatsapp-direct.html</loc>
     <lastmod>2026-11-23</lastmod>
   </url>
-
   <url>
     <loc>https://herbmedtools.github.io/herbmed-calculator/image-format-converter.html</loc>
     <lastmod>2026-11-23</lastmod>
   </url>
-
   <url>
     <loc>https://herbmedtools.github.io/herbmed-calculator/text-case-converter.html</loc>
     <lastmod>2026-11-23</lastmod>
   </url>
-
   <url>
     <loc>https://herbmedtools.github.io/herbmed-calculator/qr-code-generator.html</loc>
     <lastmod>2026-11-23</lastmod>
   </url>
-
   <url>
     <loc>https://herbmedtools.github.io/herbmed-calculator/circle-crop.html</loc>
     <lastmod>2026-11-27</lastmod>
@@ -90,59 +67,61 @@
   <url>
     <loc>https://herbmedtools.github.io/herbmed-calculator/ideal-weight-calculator.html</loc>
     <lastmod>2026-11-27</lastmod>
-    <priority>0.80</priority>
   </url>
-<url>
-  <loc>https://herbmedtools.github.io/herbmed-calculator/background-remover.html</loc>
-  <priority>0.8</priority>
-</url>
-<url>
-  <loc>https://herbmedtools.github.io/herbmed-calculator/pdf-compressor.html</loc>
-</url>
-<url>
-  <loc>https://herbmedtools.github.io/herbmed-calculator/word-counter.html</loc>
-</url>
-<url>
-  <loc>https://herbmedtools.github.io/herbmed-calculator/merge-pdf.html</loc>
-</url>
-
+  <url>
+    <loc>https://herbmedtools.github.io/herbmed-calculator/background-remover.html</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://herbmedtools.github.io/herbmed-calculator/pdf-compressor.html</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://herbmedtools.github.io/herbmed-calculator/word-counter.html</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://herbmedtools.github.io/herbmed-calculator/merge-pdf.html</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
   <url>
     <loc>https://herbmedtools.github.io/herbmed-calculator/image-to-pdf.html</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
-
-<url>
-  <loc>https://herbmedtools.github.io/herbmed-calculator/pdf-to-jpg.html</loc>
-</url>
-<url>
-  <loc>https://herbmedtools.github.io/herbmed-calculator/about.html</loc>
-</url>
-<url>
-  <loc>https://herbmedtools.github.io/herbmed-calculator/contact.html</loc>
-</url>
-<url>
-  <loc>https://herbmedtools.github.io/herbmed-calculator/privacy-policy.html</loc>
-</url>
-<url>
-  <loc>https://herbmedtools.github.io/herbmed-calculator/terms.html</loc>
-</url>
-<url>
-  <loc>https://herbmedtools.github.io/herbmed-calculator/text-to-pdf.html</loc>
-  <changefreq>weekly</changefreq>
-  <priority>0.8</priority>
-</url>
-<url>
-  <loc>https://herbmedtools.github.io/herbmed-calculator/blogger-seo-helper.html</loc>
-  <lastmod>2026-12-06</lastmod>
-  <changefreq>monthly</changefreq>
-  <priority>0.8</priority>
-</url>  
-  
-<url>
-  <loc>https://herbmedtools.github.io/herbmed-calculator/prompt-builder.html</loc>
-  <lastmod>2026-12-06</lastmod>
-  <changefreq>monthly</changefreq>
-  <priority>0.8</priority>
-</url>
-
+  <url>
+    <loc>https://herbmedtools.github.io/herbmed-calculator/pdf-to-jpg.html</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://herbmedtools.github.io/herbmed-calculator/text-to-pdf.html</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://herbmedtools.github.io/herbmed-calculator/blogger-seo-writer.html</loc>
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://herbmedtools.github.io/herbmed-calculator/blogger-seo-helper.html</loc>
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://herbmedtools.github.io/herbmed-calculator/prompt-builder.html</loc>
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://herbmedtools.github.io/herbmed-calculator/about.html</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://herbmedtools.github.io/herbmed-calculator/contact.html</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://herbmedtools.github.io/herbmed-calculator/privacy-policy.html</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://herbmedtools.github.io/herbmed-calculator/terms.html</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
 </urlset>
