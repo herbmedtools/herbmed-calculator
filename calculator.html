@@ -23,6 +23,7 @@ gtag('config', 'G-WPNJHY5J6T');
 </script>
 
 <style>
+
 * {
     box-sizing: border-box;
 }
@@ -154,6 +155,7 @@ button:hover {
     font-size: 13px;
     margin-top: 25px;
 }
+
 </style>
 </head>
 
@@ -178,21 +180,33 @@ step="any" placeholder="Second Number">
 <h3 class="section-title">Basic Calculations</h3>
 
 <div class="buttons">
+
 <button onclick="calculate('+')">Add (+)</button>
+
 <button onclick="calculate('-')">Subtract (−)</button>
+
 <button onclick="calculate('*')">Multiply (×)</button>
+
 <button onclick="calculate('/')">Divide (÷)</button>
+
 </div>
 
 <h3 class="section-title">Advanced Calculations</h3>
 
 <div class="buttons advanced">
+
 <button onclick="calculate('percent')">Percentage (%)</button>
+
 <button onclick="calculate('power')">Power (xʸ)</button>
+
 <button onclick="calculate('square')">Square (x²)</button>
+
 <button onclick="calculate('sqrt')">Square Root (√x)</button>
+
 <button onclick="calculate('average')">Average</button>
+
 <button onclick="calculate('mod')">Remainder (%)</button>
+
 </div>
 
 <h2 id="result" aria-live="polite">Result: —</h2>
@@ -223,7 +237,11 @@ This free online calculator supports basic arithmetic and advanced mathematical 
 </p>
 
 <p>
-<strong>Square Root:</strong> Finds the square root of the first number.
+<strong>Square:</strong> Calculates the square of the first number.
+</p>
+
+<p>
+<strong>Square Root:</strong> Finds the square root of the first number. Only the first number is required.
 </p>
 
 <p>
@@ -233,9 +251,13 @@ This free online calculator supports basic arithmetic and advanced mathematical 
 <p><strong>Explore More Tools:</strong></p>
 
 <div class="related-links">
+
 <a href="percentage.html">Percentage Calculator</a>
+
 <a href="image-compressor.html">Image Compressor</a>
+
 <a href="image-resizer.html">Image Resizer</a>
+
 </div>
 
 </div>
@@ -246,17 +268,23 @@ HerbMed Tools | Free Online Tools | 2026
 
 </div>
 
+<script>
 
 function showResult(message) {
+
     document.getElementById("result").textContent =
         "Result: " + message;
+
 }
 
 function formatNumber(value) {
+
     if (!Number.isFinite(value)) {
         return "Result is too large";
     }
+
     return Number(value.toPrecision(12)).toString();
+
 }
 
 function calculate(operator) {
@@ -265,8 +293,10 @@ function calculate(operator) {
     let y = document.getElementById("num2").value;
 
     if (x.trim() === "") {
+
         showResult("Please enter the first number");
         return;
+
     }
 
     let a = Number(x);
@@ -274,91 +304,148 @@ function calculate(operator) {
     let total;
 
     if (!Number.isFinite(a)) {
+
         showResult("Please enter a valid number");
         return;
+
     }
 
-    // Only first number is required
+    // Square Root: Only first number required
+
     if (operator === "sqrt") {
 
         if (a < 0) {
+
             showResult("Cannot calculate square root of a negative number");
             return;
+
         }
 
         total = Math.sqrt(a);
+
     }
+
+    // Square: Only first number required
 
     else if (operator === "square") {
+
         total = a * a;
+
     }
 
-    // All other calculations require second number
+    // All remaining calculations require second number
+
     else {
 
         if (y.trim() === "") {
+
             showResult("Please enter the second number");
             return;
+
         }
 
         b = Number(y);
 
         if (!Number.isFinite(b)) {
+
             showResult("Please enter a valid second number");
             return;
+
         }
 
-        if (operator === "+") total = a + b;
-        else if (operator === "-") total = a - b;
-        else if (operator === "*") total = a * b;
+        if (operator === "+") {
+
+            total = a + b;
+
+        }
+
+        else if (operator === "-") {
+
+            total = a - b;
+
+        }
+
+        else if (operator === "*") {
+
+            total = a * b;
+
+        }
 
         else if (operator === "/") {
+
             if (b === 0) {
+
                 showResult("Cannot divide by zero");
                 return;
+
             }
+
             total = a / b;
+
         }
 
         else if (operator === "percent") {
+
             if (b === 0) {
+
                 showResult("Second number cannot be zero");
                 return;
+
             }
+
             total = (a / b) * 100;
+
         }
 
         else if (operator === "power") {
+
             total = Math.pow(a, b);
+
         }
 
         else if (operator === "average") {
+
             total = (a + b) / 2;
+
         }
 
         else if (operator === "mod") {
+
             if (b === 0) {
+
                 showResult("Cannot divide by zero");
                 return;
+
             }
+
             total = a % b;
+
         }
+
     }
 
     if (!Number.isFinite(total)) {
+
         showResult("Result is too large or invalid");
         return;
+
     }
 
     showResult(formatNumber(total));
+
 }
 
 function clearCalculator() {
+
     document.getElementById("num1").value = "";
+
     document.getElementById("num2").value = "";
+
     showResult("—");
+
 }
-        
+
+</script>
 
 </body>
 </html>
