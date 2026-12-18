@@ -1,129 +1,152 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-WPNJHY5J6T"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-WPNJHY5J6T');
-</script>
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="index, follow">
+
 <link rel="canonical" href="https://herbmedtools.github.io/herbmed-calculator/calculator.html">
-<title>Free Online Calculator – Add, Subtract, Multiply &amp; Divide | HerbMed Tools</title>
-<meta name="description" content="Simple and fast online calculator for addition, subtraction, multiplication, and division. Mobile-friendly and free to use directly in your browser.">
+
+<title>Free Smart Online Calculator | HerbMed Tools</title>
+
+<meta name="description" content="Use HerbMed Smart Calculator for addition, subtraction, multiplication, division, percentage, square root, powers and average. Free and mobile friendly.">
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WPNJHY5J6T"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-WPNJHY5J6T');
+</script>
 
 <style>
+* {
+    box-sizing: border-box;
+}
+
 body {
-    background-color: #eaf2f8;
+    background: #eaf2f8;
     font-family: Arial, sans-serif;
     text-align: center;
-    padding: 20px;
+    padding: 15px;
+    margin: 0;
 }
 
 .calculator {
-    background-color: white;
-    padding: 25px;
+    background: white;
+    padding: 22px;
     border-radius: 18px;
-    max-width: 400px;
-    margin: 30px auto;
+    max-width: 450px;
+    margin: 25px auto;
     box-shadow: 0 4px 15px #999;
 }
 
 h1 {
-    color: #1976d2;
-    font-size: 30px;
-    margin-bottom: 8px;
+    color: #18764f;
+    font-size: 29px;
+}
+
+.subtitle {
+    color: #555;
+    margin-bottom: 22px;
 }
 
 input {
-    width: 90%;
-    padding: 13px;
-    margin: 10px 0;
+    width: 100%;
+    padding: 14px;
+    margin: 8px 0;
     font-size: 18px;
-    border-radius: 8px;
-    border: 1px solid #999;
-    box-sizing: border-box;
+    border-radius: 9px;
+    border: 1px solid #aaa;
+    text-align: center;
+}
+
+.section-title {
+    text-align: left;
+    color: #18764f;
+    font-size: 17px;
+    margin-top: 22px;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 9px;
+    margin-top: 12px;
 }
 
 button {
-    padding: 12px 15px;
-    margin: 5px;
+    padding: 13px 8px;
     border: none;
-    border-radius: 8px;
-    background-color: #1976d2;
+    border-radius: 9px;
+    background: #1976d2;
     color: white;
     font-size: 16px;
     cursor: pointer;
 }
 
+button:active {
+    transform: scale(0.97);
+}
+
 button:hover {
-    background-color: #0d47a1;
+    opacity: 0.88;
+}
+
+.advanced button {
+    background: #18764f;
+}
+
+#result {
+    background: #e8f5e9;
+    color: #18764f;
+    padding: 17px 8px;
+    border-radius: 10px;
+    margin-top: 22px;
+    font-size: 21px;
+    overflow-wrap: anywhere;
 }
 
 .clear-btn {
-    background-color: #e53935;
+    background: #e53935;
+    width: 100%;
+    margin-top: 15px;
 }
 
 .home-btn {
     display: inline-block;
-    background-color: #18764f;
+    background: #18764f;
     color: white;
     text-decoration: none;
     padding: 13px 20px;
-    margin-top: 15px;
+    margin-top: 18px;
     border-radius: 8px;
-    font-size: 16px;
-}
-
-.home-btn:hover {
-    background-color: #105c3c;
-}
-
-#result {
-    color: green;
-    margin-top: 25px;
-    font-size: 24px;
 }
 
 .info-box {
-    margin-top: 20px;
+    margin-top: 25px;
     background: #f9fafb;
     border: 1px solid #e5e7eb;
     border-radius: 12px;
-    padding: 14px;
+    padding: 15px;
     text-align: left;
-    font-size: 0.88rem;
     color: #374151;
-    line-height: 1.55;
+    line-height: 1.6;
 }
 
 .info-box h2 {
-    margin: 0 0 6px;
-    font-size: 1rem;
-    color: #1976d2;
-}
-
-.related-links {
-    margin-top: 10px;
-    font-size: 0.86rem;
+    color: #18764f;
+    font-size: 19px;
 }
 
 .related-links a {
     color: #18764f;
     font-weight: bold;
-    text-decoration: none;
-    margin-right: 10px;
-}
-
-.related-links a:hover {
-    text-decoration: underline;
+    display: inline-block;
+    margin: 5px;
 }
 
 .footer {
@@ -138,116 +161,218 @@ button:hover {
 
 <div class="calculator">
 
-<h1>HerbMed Calculator</h1>
+<h1>HerbMed Smart Calculator</h1>
 
-<p>Simple Online Calculator</p>
+<p class="subtitle">
+Free Online Calculator – Simple & Advanced Functions
+</p>
 
-<input type="number"
-id="num1"
-step="any"
-placeholder="First number">
+<h3 class="section-title">Enter Your Numbers</h3>
 
-<br>
+<input type="number" id="num1"
+step="any" placeholder="First Number">
 
-<input type="number"
-id="num2"
-step="any"
-placeholder="Second number">
+<input type="number" id="num2"
+step="any" placeholder="Second Number">
 
-<br><br>
+<h3 class="section-title">Basic Calculations</h3>
 
-<button onclick="calculate('+')">
-Add (+)
+<div class="buttons">
+<button onclick="calculate('+')">Add (+)</button>
+<button onclick="calculate('-')">Subtract (−)</button>
+<button onclick="calculate('*')">Multiply (×)</button>
+<button onclick="calculate('/')">Divide (÷)</button>
+</div>
+
+<h3 class="section-title">Advanced Calculations</h3>
+
+<div class="buttons advanced">
+<button onclick="calculate('percent')">Percentage (%)</button>
+<button onclick="calculate('power')">Power (xʸ)</button>
+<button onclick="calculate('square')">Square (x²)</button>
+<button onclick="calculate('sqrt')">Square Root (√x)</button>
+<button onclick="calculate('average')">Average</button>
+<button onclick="calculate('mod')">Remainder (%)</button>
+</div>
+
+<h2 id="result" aria-live="polite">Result: —</h2>
+
+<button class="clear-btn" onclick="clearCalculator()">
+Clear All
 </button>
-
-<button onclick="calculate('-')">
-Subtract (-)
-</button>
-
-<button onclick="calculate('*')">
-Multiply (*)
-</button>
-
-<button onclick="calculate('/')">
-Divide (/)
-</button>
-
-<h2 id="result">Result:</h2>
-
-<button class="clear-btn"
-onclick="clearCalculator()">
-Clear
-</button>
-
-<br>
 
 <a class="home-btn" href="index.html">
 مرکزی صفحے پر واپس جائیں
 </a>
 
 <div class="info-box">
-  <h2>How to Use This Calculator</h2>
-  <p style="margin:0;color:#374151;">
-    Enter the first and second numbers (including decimals) and tap Add, Subtract, Multiply, or Divide to get an instant result in your browser.
-  </p>
-  <div class="related-links">
-    More tools:
-    <a href="percentage.html">Percentage Calculator</a>
-    <a href="stopwatch.html">Stopwatch</a>
-    <a href="image-compressor.html">Image Compressor</a>
-  </div>
+
+<h2>How to Use HerbMed Smart Calculator</h2>
+
+<p>
+Enter one or two numbers and select the required calculation.
+This free online calculator supports basic arithmetic and advanced mathematical functions.
+</p>
+
+<p>
+<strong>Percentage:</strong> Calculates what percentage one number represents of another.
+</p>
+
+<p>
+<strong>Power:</strong> Calculates the first number raised to the power of the second number.
+</p>
+
+<p>
+<strong>Square Root:</strong> Finds the square root of the first number.
+</p>
+
+<p>
+<strong>Average:</strong> Calculates the average of two numbers.
+</p>
+
+<p><strong>Explore More Tools:</strong></p>
+
+<div class="related-links">
+<a href="percentage.html">Percentage Calculator</a>
+<a href="image-compressor.html">Image Compressor</a>
+<a href="image-resizer.html">Image Resizer</a>
+</div>
+
 </div>
 
 <div class="footer">
-HerbMed Tools | 2026
+HerbMed Tools | Free Online Tools | 2026
 </div>
 
 </div>
 
 <script>
 
-function calculate(operator) {
+function getNumbers() {
 
-let num1 = document.getElementById("num1").value;
-let num2 = document.getElementById("num2").value;
-let result = document.getElementById("result");
+let x = document.getElementById("num1").value;
+let y = document.getElementById("num2").value;
 
-if (num1 === "" || num2 === "") {
-result.innerHTML = "Please enter both numbers";
-return;
+if (x.trim() === "" || y.trim() === "") {
+showResult("Please enter both numbers");
+return null;
 }
 
-let a = Number(num1);
-let b = Number(num2);
+let a = Number(x);
+let b = Number(y);
+
+if (!Number.isFinite(a) || !Number.isFinite(b)) {
+showResult("Please enter valid numbers");
+return null;
+}
+
+return {a, b};
+}
+
+function showResult(message) {
+document.getElementById("result").textContent =
+"Result: " + message;
+}
+
+function formatNumber(value) {
+
+if (!Number.isFinite(value)) {
+return "Result is too large";
+}
+
+return Number(value.toPrecision(12)).toString();
+}
+
+function calculate(operator) {
+
+let numbers = getNumbers();
+
+if (!numbers) return;
+
+let a = numbers.a;
+let b = numbers.b;
 let total;
 
 if (operator === "+") {
 total = a + b;
 }
+
 else if (operator === "-") {
 total = a - b;
 }
+
 else if (operator === "*") {
 total = a * b;
 }
+
 else if (operator === "/") {
 
 if (b === 0) {
-result.innerHTML = "Cannot divide by zero";
+showResult("Cannot divide by zero");
 return;
 }
 
 total = a / b;
 }
 
-result.innerHTML = "Result: " + total;
+else if (operator === "percent") {
+
+if (b === 0) {
+showResult("Second number cannot be zero");
+return;
+}
+
+total = (a / b) * 100;
+
+}
+
+else if (operator === "power") {
+total = Math.pow(a, b);
+}
+
+else if (operator === "square") {
+total = a * a;
+}
+
+else if (operator === "sqrt") {
+
+if (a < 0) {
+showResult("Cannot calculate square root of a negative number");
+return;
+}
+
+total = Math.sqrt(a);
+}
+
+else if (operator === "average") {
+total = (a + b) / 2;
+}
+
+else if (operator === "mod") {
+
+if (b === 0) {
+showResult("Cannot divide by zero");
+return;
+}
+
+total = a % b;
+}
+
+if (!Number.isFinite(total)) {
+showResult("Result is too large or invalid");
+return;
+}
+
+showResult(formatNumber(total));
+
 }
 
 function clearCalculator() {
 
 document.getElementById("num1").value = "";
 document.getElementById("num2").value = "";
-document.getElementById("result").innerHTML = "Result:";
+
+showResult("—");
 
 }
 
