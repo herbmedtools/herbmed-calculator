@@ -246,137 +246,119 @@ HerbMed Tools | Free Online Tools | 2026
 
 </div>
 
-<script>
-
-function getNumbers() {
-
-let x = document.getElementById("num1").value;
-let y = document.getElementById("num2").value;
-
-if (x.trim() === "" || y.trim() === "") {
-showResult("Please enter both numbers");
-return null;
-}
-
-let a = Number(x);
-let b = Number(y);
-
-if (!Number.isFinite(a) || !Number.isFinite(b)) {
-showResult("Please enter valid numbers");
-return null;
-}
-
-return {a, b};
-}
 
 function showResult(message) {
-document.getElementById("result").textContent =
-"Result: " + message;
+    document.getElementById("result").textContent =
+        "Result: " + message;
 }
 
 function formatNumber(value) {
-
-if (!Number.isFinite(value)) {
-return "Result is too large";
-}
-
-return Number(value.toPrecision(12)).toString();
+    if (!Number.isFinite(value)) {
+        return "Result is too large";
+    }
+    return Number(value.toPrecision(12)).toString();
 }
 
 function calculate(operator) {
 
-let numbers = getNumbers();
+    let x = document.getElementById("num1").value;
+    let y = document.getElementById("num2").value;
 
-if (!numbers) return;
+    if (x.trim() === "") {
+        showResult("Please enter the first number");
+        return;
+    }
 
-let a = numbers.a;
-let b = numbers.b;
-let total;
+    let a = Number(x);
+    let b;
+    let total;
 
-if (operator === "+") {
-total = a + b;
-}
+    if (!Number.isFinite(a)) {
+        showResult("Please enter a valid number");
+        return;
+    }
 
-else if (operator === "-") {
-total = a - b;
-}
+    // Only first number is required
+    if (operator === "sqrt") {
 
-else if (operator === "*") {
-total = a * b;
-}
+        if (a < 0) {
+            showResult("Cannot calculate square root of a negative number");
+            return;
+        }
 
-else if (operator === "/") {
+        total = Math.sqrt(a);
+    }
 
-if (b === 0) {
-showResult("Cannot divide by zero");
-return;
-}
+    else if (operator === "square") {
+        total = a * a;
+    }
 
-total = a / b;
-}
+    // All other calculations require second number
+    else {
 
-else if (operator === "percent") {
+        if (y.trim() === "") {
+            showResult("Please enter the second number");
+            return;
+        }
 
-if (b === 0) {
-showResult("Second number cannot be zero");
-return;
-}
+        b = Number(y);
 
-total = (a / b) * 100;
+        if (!Number.isFinite(b)) {
+            showResult("Please enter a valid second number");
+            return;
+        }
 
-}
+        if (operator === "+") total = a + b;
+        else if (operator === "-") total = a - b;
+        else if (operator === "*") total = a * b;
 
-else if (operator === "power") {
-total = Math.pow(a, b);
-}
+        else if (operator === "/") {
+            if (b === 0) {
+                showResult("Cannot divide by zero");
+                return;
+            }
+            total = a / b;
+        }
 
-else if (operator === "square") {
-total = a * a;
-}
+        else if (operator === "percent") {
+            if (b === 0) {
+                showResult("Second number cannot be zero");
+                return;
+            }
+            total = (a / b) * 100;
+        }
 
-else if (operator === "sqrt") {
+        else if (operator === "power") {
+            total = Math.pow(a, b);
+        }
 
-if (a < 0) {
-showResult("Cannot calculate square root of a negative number");
-return;
-}
+        else if (operator === "average") {
+            total = (a + b) / 2;
+        }
 
-total = Math.sqrt(a);
-}
+        else if (operator === "mod") {
+            if (b === 0) {
+                showResult("Cannot divide by zero");
+                return;
+            }
+            total = a % b;
+        }
+    }
 
-else if (operator === "average") {
-total = (a + b) / 2;
-}
+    if (!Number.isFinite(total)) {
+        showResult("Result is too large or invalid");
+        return;
+    }
 
-else if (operator === "mod") {
-
-if (b === 0) {
-showResult("Cannot divide by zero");
-return;
-}
-
-total = a % b;
-}
-
-if (!Number.isFinite(total)) {
-showResult("Result is too large or invalid");
-return;
-}
-
-showResult(formatNumber(total));
-
+    showResult(formatNumber(total));
 }
 
 function clearCalculator() {
-
-document.getElementById("num1").value = "";
-document.getElementById("num2").value = "";
-
-showResult("—");
-
+    document.getElementById("num1").value = "";
+    document.getElementById("num2").value = "";
+    showResult("—");
 }
-
-</script>
+        
 
 </body>
 </html>
